@@ -1,0 +1,1746 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آماروید</title>
+<script>document.documentElement.setAttribute('data-theme', localStorage.getItem('theme') || 'dark');</script>
+<style>
+:root{--cyan:#00f0ff;--pink:#ff2a6d;--purple:#b026ff;--green:#05ffa1;--orange:#ff9f1c;--yellow:#ffd60a;--bg:#050510;--text:#fff;--muted:rgba(255,255,255,.6);--glass:rgba(10,15,30,.78);--border:rgba(0,240,255,.28);--track:rgba(255,255,255,.08);--input-bg:rgba(0,0,0,.35);--grid:rgba(0,240,255,.03)}
+[data-theme="light"]{--cyan:#007fa8;--pink:#d41c4f;--purple:#7c1cc4;--green:#00a370;--orange:#d97d00;--yellow:#a88a00;--bg:#eef2f8;--text:#14192e;--muted:rgba(20,25,46,.65);--glass:rgba(255,255,255,.92);--border:rgba(0,127,168,.35);--track:rgba(0,0,0,.08);--input-bg:rgba(255,255,255,.85);--grid:rgba(0,80,120,.05)}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{min-height:100vh;overflow-x:hidden}
+body{background-color:var(--bg);color:var(--text);font-family:'Segoe UI',Tahoma,sans-serif;background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:40px 40px;background-attachment:fixed;transition:background-color .4s,color .4s;display:flex;flex-direction:column;align-items:center;padding:0 0 40px}
+.bg-orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px)}
+.orb-1{width:350px;height:350px;background:rgba(0,240,255,.15);top:10%;left:10%;animation:orbFloat 22s ease-in-out infinite}
+.orb-2{width:300px;height:300px;background:rgba(176,38,255,.15);bottom:15%;right:10%;animation:orbFloat 26s ease-in-out infinite -8s}
+.orb-3{width:250px;height:250px;background:rgba(255,42,109,.12);top:50%;left:50%;animation:orbFloat 30s ease-in-out infinite -16s}
+@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(60px,-50px) scale(1.1)}66%{transform:translate(-40px,40px) scale(.92)}}
+.page-content{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center}
+header.hero{width:100%;padding:22px 16px 26px;text-align:center;position:relative;background:linear-gradient(180deg,rgba(0,240,255,.08),transparent);border-bottom:1px solid var(--border);margin-bottom:20px}
+.hero-title{font-size:1.9rem;font-weight:900;letter-spacing:3px;background:linear-gradient(90deg,var(--cyan),var(--purple),var(--pink),var(--cyan));background-size:300% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradientMove 4s linear infinite}
+@keyframes gradientMove{0%{background-position:0% 50%}100%{background-position:300% 50%}}
+.hero-sub{color:var(--muted);font-size:.85rem;margin-top:8px;letter-spacing:1px}
+.hero-credit{font-size:.62rem;color:var(--muted);margin-top:6px;opacity:.7}
+.hero-icons{font-size:1.3rem;margin-bottom:6px;letter-spacing:6px}
+.theme-btn{position:absolute;top:16px;left:16px;width:42px;height:42px;border-radius:12px;border:1px solid var(--border);background:var(--glass);backdrop-filter:blur(10px);color:var(--text);font-size:1.2rem;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s;z-index:10}
+.theme-btn:hover{transform:scale(1.08) rotate(15deg);box-shadow:0 0 15px var(--cyan)}
+.screen{display:none;width:100%;max-width:780px;padding:0 14px;animation:fadeIn .4s ease}
+.screen.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.card{background:var(--glass);backdrop-filter:blur(20px) saturate(180%);-webkit-backdrop-filter:blur(20px) saturate(180%);border:1px solid var(--border);border-radius:20px;padding:26px 22px;box-shadow:0 8px 40px rgba(0,0,0,.35);transition:background-color .4s,border-color .4s}
+h2{color:var(--cyan);text-shadow:0 0 6px var(--cyan);font-size:1.15rem;margin-bottom:16px;text-align:center}
+h3{font-size:1rem;margin-bottom:10px;line-height:1.7}
+h4{color:var(--cyan);font-size:.92rem}
+label{display:block;color:var(--muted);font-size:.82rem;margin:10px 0 4px}
+input,select,textarea{width:100%;padding:13px;margin:6px 0;background:var(--input-bg);border:1px solid var(--border);border-radius:12px;color:var(--text);font-family:inherit;font-size:.95rem;transition:border-color .3s,box-shadow .3s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--cyan);box-shadow:0 0 0 3px rgba(0,240,255,.15)}
+input.nid{font-family:'Courier New',monospace;letter-spacing:3px;direction:ltr;text-align:center}
+select option{background:var(--bg);color:var(--text)}
+textarea{resize:vertical;min-height:80px;font-family:inherit}
+button{width:100%;padding:13px;margin:7px 0;border:1px solid var(--border);border-radius:12px;background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(176,38,255,.15));color:var(--text);font-family:inherit;font-size:.95rem;font-weight:600;cursor:pointer;transition:all .25s ease}
+button:hover{border-color:var(--cyan);box-shadow:0 0 15px rgba(0,240,255,.3);transform:translateY(-2px)}
+button:active{transform:translateY(0) scale(.98)}
+button.primary{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff;border:none}
+button.danger{background:linear-gradient(135deg,var(--pink),var(--orange));color:#fff;border:none}
+button.success{background:linear-gradient(135deg,var(--green),var(--cyan));color:#000;border:none}
+button.back-btn{background:transparent;border:2px solid var(--purple);color:var(--purple);font-weight:700}
+button.small{width:auto;padding:6px 12px;font-size:.78rem;margin:4px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.msg{text-align:center;margin-top:10px;font-size:.88rem;min-height:20px}
+.msg.ok{color:var(--green)}.msg.err{color:var(--pink)}.msg.warn{color:var(--orange)}
+hr{border:none;border-top:1px solid var(--border);margin:14px 0}
+.item-box{background:rgba(0,0,0,.28);padding:12px 14px;border-radius:10px;margin:8px 0;border:1px solid var(--border)}
+.teacher-item{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.teacher-info{flex:1;min-width:180px}
+.teacher-name{font-weight:700;color:var(--cyan);font-size:.92rem}
+.teacher-meta{font-size:.78rem;color:var(--muted);margin-top:3px;line-height:1.7}
+.teacher-pass{font-family:'Courier New',monospace;color:var(--green);font-weight:700;letter-spacing:2px;background:rgba(5,255,161,.1);padding:2px 8px;border-radius:6px;cursor:pointer}
+.teacher-pass:hover{background:rgba(5,255,161,.25)}
+.expiry-badge{display:inline-block;padding:2px 9px;border-radius:8px;font-size:.7rem;font-weight:700;margin-top:4px}
+.expiry-badge.active{background:rgba(5,255,161,.15);color:var(--green)}
+.expiry-badge.warning{background:rgba(255,159,28,.15);color:var(--orange)}
+.expiry-badge.expired{background:rgba(255,42,109,.15);color:var(--pink)}
+.dur-badge{display:inline-block;padding:1px 7px;border-radius:6px;font-size:.66rem;font-weight:700;margin-right:5px}
+.dur-badge.short{background:rgba(0,240,255,.15);color:var(--cyan)}
+.dur-badge.year{background:rgba(176,38,255,.15);color:var(--purple)}
+.question-edit{background:rgba(0,0,0,.25);padding:14px;border-radius:12px;margin:10px 0;border:1px solid var(--border)}
+.option-row{display:flex;align-items:center;gap:8px;margin:6px 0}
+.option-row label{display:flex;align-items:center;gap:5px;margin:0;cursor:pointer;color:var(--cyan);font-size:.78rem;white-space:nowrap;flex-shrink:0}
+.option-row input[type="radio"]{width:auto;margin:0;accent-color:var(--cyan)}
+.option-row input[type="text"]{flex:1;margin:0;padding:9px}
+.option-label{display:flex;align-items:center;gap:10px;padding:12px 14px;margin:7px 0;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:all .2s;font-size:.92rem}
+.option-label:hover{border-color:var(--cyan);background:rgba(0,240,255,.08)}
+.option-label input[type="radio"]{width:auto;margin:0;accent-color:var(--cyan)}
+.result-table{width:100%;border-collapse:collapse;font-size:.76rem;margin-top:10px}
+.result-table th,.result-table td{padding:7px 5px;text-align:right;border-bottom:1px solid var(--border);word-break:break-word}
+.result-table th{color:var(--cyan);font-weight:600;font-size:.72rem}
+.score-good{color:var(--green);font-weight:700}
+.score-mid{color:var(--yellow);font-weight:700}
+.score-bad{color:var(--pink);font-weight:700}
+.cheat-badge{display:inline-block;padding:2px 7px;border-radius:6px;background:rgba(255,42,109,.2);color:var(--pink);font-size:.66rem;font-weight:700}
+.progress-bar{height:6px;background:var(--track);border-radius:3px;margin:10px 0;overflow:hidden}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));transition:width .4s ease}
+.big-result{text-align:center;padding:24px 16px}
+.big-result .score{font-size:3rem;font-weight:900;font-family:'Courier New',monospace;margin:14px 0;text-shadow:0 0 20px currentColor}
+.big-result .score.good{color:var(--green)}.big-result .score.mid{color:var(--yellow)}.big-result .score.bad{color:var(--pink)}
+.warning-banner{background:linear-gradient(135deg,rgba(255,42,109,.2),rgba(255,159,28,.2));border:2px solid var(--pink);border-radius:12px;padding:14px;margin-bottom:14px;text-align:center;font-weight:700;color:var(--pink);animation:warningPulse 1.5s infinite;font-size:.85rem;line-height:1.7}
+@keyframes warningPulse{0%,100%{box-shadow:0 0 10px rgba(255,42,109,.4)}50%{box-shadow:0 0 25px rgba(255,42,109,.7)}}
+.cheat-screen{text-align:center;padding:40px 20px}
+.cheat-screen .icon{font-size:4rem;margin-bottom:16px}
+.cheat-screen .title{font-size:1.5rem;color:var(--pink);text-shadow:0 0 15px var(--pink);margin-bottom:12px;font-weight:900}
+.private-note{background:rgba(176,38,255,.12);border:1px solid var(--purple);border-radius:10px;padding:10px 14px;margin-bottom:12px;text-align:center;color:var(--purple);font-weight:600;font-size:.85rem}
+.nav-bar{display:flex;gap:8px;margin-top:10px}
+.nav-bar button{flex:1}
+.setting-line{display:flex;align-items:center;gap:8px;padding:10px 12px;margin:8px 0;background:rgba(0,0,0,.25);border:1px solid var(--border);border-radius:10px;cursor:pointer}
+.setting-line input[type="checkbox"]{width:auto;margin:0;accent-color:var(--cyan);transform:scale(1.2);cursor:pointer}
+.setting-line span{font-size:.88rem;color:var(--text);font-weight:500}
+.setting-desc{font-size:.7rem;color:var(--muted);margin:0 0 8px 26px;line-height:1.5}
+.plan-card{padding:24px 18px;text-align:center;border-radius:16px;margin:12px 0;border:2px solid var(--border);background:rgba(0,0,0,.25);cursor:pointer;transition:all .3s}
+.plan-card:hover{transform:translateY(-4px)}
+.plan-card.free{border-color:var(--green)}
+.plan-card.year{border-color:var(--purple)}
+.plan-title{font-size:1.15rem;font-weight:800;margin-bottom:8px;color:var(--text)}
+.plan-price{font-size:2rem;font-weight:900;font-family:'Courier New',monospace;margin:12px 0;line-height:1}
+.plan-price.free{font-size:1.5rem;color:var(--green)}
+.plan-price.year{color:var(--purple)}
+.plan-desc{font-size:.82rem;color:var(--muted);margin-bottom:14px}
+.plan-btn{display:inline-block;padding:10px 24px;border-radius:10px;font-weight:700;font-size:.88rem}
+.plan-card.free .plan-btn{background:var(--green);color:#000}
+.plan-card.year .plan-btn{background:var(--purple);color:#fff}
+.card-number-box{background:linear-gradient(135deg,rgba(0,240,255,.15),rgba(176,38,255,.15));border:2px solid var(--cyan);border-radius:14px;padding:20px 16px;margin:16px 0;text-align:center}
+.card-number-label{font-size:.75rem;color:var(--muted);margin-bottom:8px}
+.card-number{font-family:'Courier New',monospace;font-size:1.15rem;font-weight:900;color:var(--cyan);letter-spacing:2px;direction:ltr;line-height:1.6}
+.card-number-owner{font-size:.75rem;color:var(--muted);margin-top:8px}
+.receipt-preview{max-width:100%;max-height:240px;border-radius:12px;margin-top:10px;border:2px solid var(--border);display:none}
+.upload-zone{border:2px dashed var(--border);border-radius:12px;padding:20px;text-align:center;cursor:pointer;transition:all .3s;background:rgba(0,0,0,.2);margin:10px 0}
+.upload-zone:hover{border-color:var(--cyan);background:rgba(0,240,255,.05)}
+.upload-zone .icon{font-size:2.5rem;margin-bottom:6px}
+.upload-zone p{font-size:.82rem;color:var(--muted)}
+.upload-zone.has-file{border-color:var(--green)}
+.request-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:8px;margin-bottom:14px}
+.stat-mini{padding:10px 6px;text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:10px}
+.stat-mini-num{font-family:'Courier New',monospace;font-size:1.3rem;font-weight:900;line-height:1}
+.stat-mini-label{font-size:.65rem;color:var(--muted);margin-top:4px}
+.stat-mini.pending .stat-mini-num{color:var(--orange)}
+.stat-mini.approved .stat-mini-num{color:var(--green)}
+.stat-mini.rejected .stat-mini-num{color:var(--pink)}
+.stat-mini.total .stat-mini-num{color:var(--cyan)}
+.filter-bar{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
+.filter-bar input,.filter-bar select{margin:0;padding:10px 12px;font-size:.85rem}
+.filter-bar input{flex:2;min-width:150px}
+.filter-bar select{flex:1;min-width:100px}
+.request-item{padding:14px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.28);margin:10px 0}
+.request-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap}
+.request-type{padding:3px 10px;border-radius:8px;font-size:.68rem;font-weight:700}
+.request-type.free{background:rgba(5,255,161,.15);color:var(--green)}
+.request-type.paid{background:rgba(176,38,255,.15);color:var(--purple)}
+.request-status{padding:3px 10px;border-radius:8px;font-size:.68rem;font-weight:700}
+.request-status.pending{background:rgba(255,159,28,.15);color:var(--orange)}
+.request-status.approved{background:rgba(5,255,161,.15);color:var(--green)}
+.request-status.rejected{background:rgba(255,42,109,.15);color:var(--pink)}
+.request-nid{font-family:'Courier New',monospace;color:var(--cyan);font-size:.78rem;background:rgba(0,240,255,.1);padding:2px 8px;border-radius:6px;direction:ltr;display:inline-block;letter-spacing:1px}
+.request-receipt{max-width:100%;max-height:200px;border-radius:8px;margin:8px 0;border:1px solid var(--border);cursor:pointer;min-height:60px;background:rgba(0,0,0,.2)}
+.request-receipt-enlarged{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;cursor:zoom-out;padding:20px}
+.request-receipt-enlarged img{max-width:100%;max-height:100%;border-radius:12px}
+.password-reveal{text-align:center;padding:20px;background:linear-gradient(135deg,rgba(5,255,161,.15),rgba(0,240,255,.15));border:2px solid var(--green);border-radius:14px;margin:12px 0}
+.password-reveal .label{font-size:.82rem;color:var(--muted);margin-bottom:8px}
+.password-reveal .value{font-family:'Courier New',monospace;font-size:1.8rem;font-weight:900;color:var(--green);letter-spacing:3px}
+.password-reveal .hint{font-size:.75rem;color:var(--muted);margin-top:10px}
+.msg-item{padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:rgba(0,0,0,.28);margin:8px 0;cursor:pointer;transition:all .25s;position:relative}
+.msg-item:hover{border-color:var(--cyan)}
+.msg-item.unread{background:rgba(0,240,255,.08);border-color:var(--cyan)}
+.msg-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px}
+.msg-from{font-weight:700;color:var(--cyan);font-size:.85rem}
+.msg-time{font-size:.7rem;color:var(--muted)}
+.msg-subject{font-size:.88rem;font-weight:600;color:var(--text);margin-bottom:4px}
+.msg-preview{font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.msg-body{padding:14px;background:rgba(0,0,0,.3);border-radius:10px;margin-top:10px;font-size:.88rem;line-height:1.8;color:var(--text);white-space:pre-wrap;word-break:break-word}
+.msg-badge{display:inline-block;background:var(--pink);color:#fff;font-size:.62rem;font-weight:700;padding:2px 6px;border-radius:10px;min-width:18px;text-align:center;margin-right:6px}
+.timer-box{position:fixed;top:12px;right:12px;z-index:100;padding:10px 16px;border-radius:12px;background:var(--glass);border:2px solid var(--cyan);backdrop-filter:blur(20px);font-family:'Courier New',monospace;font-size:1.1rem;font-weight:900;color:var(--cyan);box-shadow:0 0 20px rgba(0,240,255,.4)}
+.timer-box.warning{border-color:var(--orange);color:var(--orange)}
+.timer-box.danger{border-color:var(--pink);color:var(--pink)}
+.dash-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:10px;margin:12px 0}
+.dash-card{padding:14px 8px;text-align:center;background:rgba(0,0,0,.3);border:1px solid var(--border);border-radius:12px}
+.dash-num{font-family:'Courier New',monospace;font-size:1.5rem;font-weight:900;line-height:1}
+.dash-label{font-size:.68rem;color:var(--muted);margin-top:5px}
+.dash-card.cyan .dash-num{color:var(--cyan)}
+.dash-card.green .dash-num{color:var(--green)}
+.dash-card.purple .dash-num{color:var(--purple)}
+.dash-card.orange .dash-num{color:var(--orange)}
+.dash-card.pink .dash-num{color:var(--pink)}
+.dash-card.yellow .dash-num{color:var(--yellow)}
+.storage-bar{height:8px;background:var(--track);border-radius:4px;overflow:hidden;margin:6px 0}
+.storage-fill{height:100%;background:linear-gradient(90deg,var(--green),var(--yellow),var(--pink));transition:width .5s ease}
+.exam-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:6px;margin-top:8px}
+.exam-stat{padding:6px 4px;text-align:center;background:rgba(0,0,0,.2);border-radius:8px}
+.exam-stat-num{font-family:'Courier New',monospace;font-size:.9rem;font-weight:700}
+.exam-stat-label{font-size:.6rem;color:var(--muted)}
+.toast-container{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:10001;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{padding:12px 24px;border-radius:12px;background:var(--glass);border:2px solid var(--border);backdrop-filter:blur(20px);font-size:.88rem;font-weight:600;box-shadow:0 8px 30px rgba(0,0,0,.5);animation:toastIn .4s ease;max-width:90vw}
+.toast.success{border-color:var(--green);color:var(--green)}
+.toast.error{border-color:var(--pink);color:var(--pink)}
+.toast.warning{border-color:var(--orange);color:var(--orange)}
+.toast.info{border-color:var(--cyan);color:var(--cyan)}
+@keyframes toastIn{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+.loading-overlay{position:fixed;inset:0;z-index:10000;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.loading-overlay.show{display:flex}
+.spinner{width:60px;height:60px;border:4px solid rgba(0,240,255,.2);border-top-color:var(--cyan);border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loading-overlay p{color:var(--cyan);font-weight:600}
+@media (max-width:600px){
+  .hero-title{font-size:1.2rem}
+  .card{padding:18px 14px}
+  h2{font-size:1rem}
+  .theme-btn{width:36px;height:36px;top:12px;left:12px}
+  .result-table{font-size:.68rem}
+  .plan-price{font-size:1.6rem}
+  .card-number{font-size:.9rem}
+  .timer-box{font-size:.9rem;padding:8px 12px;top:8px;right:8px}
+}
+</style>
+</head>
+<body>
+
+<div class="bg-orbs"><div class="orb orb-1"></div><div class="orb orb-2"></div><div class="orb orb-3"></div></div>
+
+<div class="page-content">
+
+<header class="hero">
+  <button class="theme-btn" id="themeToggle" title="تغییر تم">🌙</button>
+  <div class="hero-icons">⚡🎓🚀🎓⚡</div>
+  <div class="hero-title">آماروید</div>
+  <div class="hero-sub">بستر برگزاری آزمون آنلاین هوشمند</div>
+  <div class="hero-credit">توسعه یافته توسط امیر حسین حسینی</div>
+</header>
+
+<!-- انتخاب نقش -->
+<div id="screen-choice" class="screen active">
+  <div class="card">
+    <h2>🔐 ورود به سامانه</h2>
+    <button class="primary" onclick="show('screen-admin-login')">👨‍💼 ورود مدیر سایت</button>
+    <button class="primary" onclick="show('screen-teacher-login')">👨‍🏫 ورود معلم</button>
+    <button onclick="prepareStudentScreen()">🎓 ورود دانش‌آموز</button>
+    <hr>
+    <button class="success" onclick="show('screen-purchase')">🛒 خرید اشتراک</button>
+    <button class="back-btn" onclick="show('screen-check-request')">🔍 بررسی وضعیت درخواست</button>
+  </div>
+</div>
+
+<!-- خرید -->
+<div id="screen-purchase" class="screen">
+  <div class="card">
+    <h2>🛒 انتخاب پلن اشتراک</h2>
+    <div class="plan-card free" onclick="show('screen-purchase-free')">
+      <div class="plan-title">🎁 اشتراک ۳ روزه</div>
+      <div class="plan-price free">رایگان</div>
+      <div class="plan-desc">ساخت آزمون نامحدود • ضد تقلب کامل</div>
+      <div class="plan-btn">🚀 دریافت رایگان</div>
+    </div>
+    <div class="plan-card year" onclick="show('screen-purchase-paid')">
+      <div class="plan-title">⭐ اشتراک ۱ ساله</div>
+      <div class="plan-price year">۵۰٬۰۰۰ <small style="font-size:.7rem;color:var(--muted);font-weight:400">تومان</small></div>
+      <div class="plan-desc">همهٔ امکانات • معتبر برای کل سال</div>
+      <div class="plan-btn">💳 خرید اشتراک</div>
+    </div>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+  </div>
+</div>
+
+<div id="screen-purchase-free" class="screen">
+  <div class="card">
+    <h2>🎁 درخواست رایگان</h2>
+    <div class="private-note">پس از ثبت، مدیر رمز را تعیین می‌کند</div>
+    <label>نام و نام خانوادگی:</label>
+    <input type="text" id="freeName" placeholder="نام کامل">
+    <label>کد ملی (۱۰ رقم):</label>
+    <input type="text" id="freeNid" class="nid" placeholder="۱۰ رقم" inputmode="numeric" maxlength="10">
+    <button class="primary" onclick="submitFreeRequest()">📤 ثبت درخواست</button>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    <div class="msg" id="freeMsg"></div>
+  </div>
+</div>
+
+<div id="screen-purchase-paid" class="screen">
+  <div class="card">
+    <h2>💳 خرید ۱ ساله</h2>
+    <p style="text-align:center;color:var(--muted);font-size:.85rem">مبلغ <strong style="color:var(--purple)">۵۰٬۰۰۰ تومان</strong> به کارت زیر واریز کنید</p>
+    <div class="card-number-box">
+      <div class="card-number-label">شماره کارت</div>
+      <div class="card-number">۴۶۸۹ ۰۸۷۹ ۲۹۱۶ ۵۰۲۲</div>
+      <div class="card-number-owner">به نام صاحب حساب</div>
+    </div>
+    <label>نام و نام خانوادگی:</label>
+    <input type="text" id="paidName" placeholder="نام کامل">
+    <label>کد ملی (۱۰ رقم):</label>
+    <input type="text" id="paidNid" class="nid" placeholder="۱۰ رقم" inputmode="numeric" maxlength="10">
+    <label>تصویر فیش:</label>
+    <div class="upload-zone" id="uploadZone" onclick="document.getElementById('receiptInput').click()">
+      <div class="icon">📷</div><p>کلیک کنید</p>
+    </div>
+    <input type="file" id="receiptInput" accept="image/*" style="display:none" onchange="handleReceipt(event)">
+    <img id="receiptPreview" class="receipt-preview" alt="">
+    <button class="primary" onclick="submitPaidRequest()">📤 ارسال درخواست</button>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    <div class="msg" id="paidMsg"></div>
+  </div>
+</div>
+
+<div id="screen-check-request" class="screen">
+  <div class="card">
+    <h2>🔍 بررسی وضعیت</h2>
+    <label>نام یا کد ملی:</label>
+    <input type="text" id="checkName" placeholder="نام یا کد ملی">
+    <button class="primary" onclick="checkRequest()">🔍 بررسی</button>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    <div id="checkResult"></div>
+  </div>
+</div>
+
+<!-- مدیر -->
+<div id="screen-admin-login" class="screen">
+  <div class="card">
+    <h2>👨‍💼 ورود مدیر</h2>
+    <label>رمز مدیر:</label>
+    <input type="password" id="adminPass" placeholder="رمز" autocomplete="off">
+    <button class="primary" onclick="adminLogin()">ورود</button>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    <div class="msg err" id="adminLoginMsg"></div>
+  </div>
+</div>
+
+<div id="screen-admin-panel" class="screen">
+  <div class="card">
+    <h2>👨‍💼 پنل مدیر</h2>
+    <div class="dash-grid" id="adminDash"></div>
+    <div style="margin:8px 0">
+      <div style="font-size:.75rem;color:var(--muted);display:flex;justify-content:space-between">
+        <span>💽 فضای ذخیره‌سازی</span><span id="storageLabel">—</span>
+      </div>
+      <div class="storage-bar"><div class="storage-fill" id="storageFill" style="width:0%"></div></div>
+    </div>
+    <button class="primary" onclick="openAdminRequests()">📩 درخواست‌های خرید <span id="pendingBadge" class="msg-badge" style="display:none">۰</span></button>
+    <button class="primary" onclick="openAdminMessages()">📨 پیام‌ها <span id="adminMsgBadge" class="msg-badge" style="display:none">۰</span></button>
+    <button class="primary" onclick="showAddTeacherForm()">➕ افزودن معلم جدید</button>
+    <div id="add-teacher-form" style="display:none">
+      <label>نام معلم:</label>
+      <input type="text" id="tName" placeholder="نام کامل">
+      <label>کد ملی:</label>
+      <input type="text" id="tNid" class="nid" placeholder="۱۰ رقم" inputmode="numeric" maxlength="10">
+      <label>مدت اشتراک:</label>
+      <select id="tDuration"><option value="3days">۳ روز (تست)</option><option value="1year">۱ سال (کامل)</option></select>
+      <div class="nav-bar">
+        <button class="primary" onclick="createTeacher()">🔑 تولید رمز</button>
+        <button onclick="cancelAddTeacher()">لغو</button>
+      </div>
+      <div class="msg" id="createTeacherMsg"></div>
+    </div>
+    <hr>
+    <div class="filter-bar">
+      <input type="text" id="teacherSearch" placeholder="🔍 جستجوی معلم..." oninput="loadTeachersList()">
+      <button class="small danger" onclick="bulkDeleteExpiredTeachers()">🗑 حذف منقضی‌ها</button>
+    </div>
+    <h4>👥 معلمان موجود</h4>
+    <div id="teachers-list"></div>
+    <hr>
+    <button onclick="backupData()">💾 پشتیبان‌گیری</button>
+    <button onclick="document.getElementById('restoreInput').click()">📥 بازیابی</button>
+    <input type="file" id="restoreInput" accept=".json" style="display:none" onchange="restoreData(event)">
+    <button class="danger" onclick="adminLogout()">🚪 خروج</button>
+  </div>
+</div>
+
+<div id="screen-admin-requests" class="screen">
+  <div class="card">
+    <h2>📩 درخواست‌های خرید</h2>
+    <div class="request-stats" id="requestStats"></div>
+    <div class="filter-bar">
+      <input type="text" id="requestSearch" placeholder="🔍 نام یا کد ملی" oninput="renderAdminRequestsList()">
+      <select id="requestFilter" onchange="renderAdminRequestsList()">
+        <option value="">همه</option>
+        <option value="pending">در انتظار</option>
+        <option value="approved">تایید</option>
+        <option value="rejected">رد</option>
+      </select>
+      <select id="requestTypeFilter" onchange="renderAdminRequestsList()">
+        <option value="">همه پلن‌ها</option>
+        <option value="free">رایگان</option>
+        <option value="paid">۱ ساله</option>
+      </select>
+    </div>
+    <div id="requests-list"></div>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+  </div>
+</div>
+
+<div id="screen-admin-messages" class="screen">
+  <div class="card">
+    <h2>📨 پیام‌ها</h2>
+    <button class="primary" onclick="openComposeForAdmin()">✏️ پیام جدید</button>
+    <div id="admin-messages-list"></div>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+  </div>
+</div>
+
+<div id="screen-compose-message" class="screen">
+  <div class="card">
+    <h2 id="composeTitle">✏️ ارسال پیام</h2>
+    <label>گیرنده:</label>
+    <select id="msgRecipient"></select>
+    <label>عنوان:</label>
+    <input type="text" id="msgSubject" placeholder="موضوع">
+    <label>متن پیام:</label>
+    <textarea id="msgBody" placeholder="متن پیام..."></textarea>
+    <div class="nav-bar">
+      <button class="primary" onclick="submitMessage()">📤 ارسال</button>
+      <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    </div>
+    <div class="msg" id="composeMsg"></div>
+  </div>
+</div>
+
+<!-- معلم -->
+<div id="screen-teacher-login" class="screen">
+  <div class="card">
+    <h2>👨‍🏫 ورود معلم</h2>
+    <label>رمز عبور:</label>
+    <input type="password" id="teacherPass" placeholder="رمز" autocomplete="off">
+    <label>کد ملی (اختیاری):</label>
+    <input type="text" id="teacherNid" class="nid" placeholder="۱۰ رقم" inputmode="numeric" maxlength="10">
+    <button class="primary" onclick="teacherLogin()">ورود</button>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    <div class="msg err" id="teacherLoginMsg"></div>
+  </div>
+</div>
+
+<div id="screen-teacher-panel" class="screen">
+  <div class="card">
+    <h2 id="teacherPanelTitle">👨‍🏫 پنل معلم</h2>
+    <div id="teacherExpiryDisplay"></div>
+    <div class="dash-grid" id="teacherDash"></div>
+    <hr>
+    <button class="primary" onclick="openTeacherMessages()">📨 پیام‌ها <span id="teacherMsgBadge" class="msg-badge" style="display:none">۰</span></button>
+    <button class="primary" onclick="showCreateExam()">➕ ایجاد آزمون جدید</button>
+    <button onclick="openQuestionBank()">📚 بانک سؤال</button>
+    <button onclick="openResults()">📊 نتایج دانش‌آموزان</button>
+    <button class="danger" onclick="teacherLogout()">🚪 خروج</button>
+    <hr>
+    <h4>📝 آزمون‌های من</h4>
+    <div class="filter-bar">
+      <input type="text" id="examSearch" placeholder="🔍 جستجوی آزمون..." oninput="loadTeacherPanel()">
+      <select id="examFilter" onchange="loadTeacherPanel()">
+        <option value="">همه</option>
+        <option value="private">🔒 خصوصی</option>
+        <option value="public">🌐 عمومی</option>
+        <option value="timer">⏱ دارای تایمر</option>
+      </select>
+    </div>
+    <div id="exams-list"></div>
+  </div>
+</div>
+
+<div id="screen-teacher-messages" class="screen">
+  <div class="card">
+    <h2>📨 پیام‌های من</h2>
+    <button class="primary" onclick="openComposeForTeacher()">✏️ پیام به مدیر</button>
+    <div id="teacher-messages-list"></div>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+  </div>
+</div>
+
+<div id="screen-view-message" class="screen">
+  <div class="card">
+    <h2 id="viewMsgTitle">📩 پیام</h2>
+    <div id="viewMsgContent"></div>
+    <div class="nav-bar">
+      <button class="primary" onclick="replyToMessage()" id="replyBtn" style="display:none">↩️ پاسخ</button>
+      <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-question-bank" class="screen">
+  <div class="card">
+    <h2>📚 بانک سؤال</h2>
+    <div id="bank-list"></div>
+    <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+  </div>
+</div>
+
+<div id="screen-create-exam" class="screen">
+  <div class="card">
+    <h2>➕ ایجاد آزمون جدید</h2>
+    <label>عنوان آزمون:</label>
+    <input type="text" id="examTitle" placeholder="مثلاً: ریاضی">
+    <label>⏱ زمان (دقیقه — ۰ = بدون محدودیت):</label>
+    <input type="number" id="examDuration" value="0" min="0" max="300" style="direction:ltr;text-align:center">
+    <hr>
+    <label style="margin-bottom:8px">⚙️ تنظیمات</label>
+    <div class="setting-line" onclick="toggleSetting('isPrivate')">
+      <input type="checkbox" id="isPrivate" onclick="event.stopPropagation(); togglePrivate();">
+      <span>🔒 آزمون خصوصی</span>
+    </div>
+    <div class="setting-desc">دانش‌آموز باید نام و کد ملی مطابق لیست وارد کند</div>
+    <div class="setting-line" onclick="toggleSetting('disableBack')">
+      <input type="checkbox" id="disableBack" onclick="event.stopPropagation();">
+      <span>🚫 غیرفعال کردن برگشت به سؤال قبلی</span>
+    </div>
+    <div class="setting-line" onclick="toggleSetting('hideScore')">
+      <input type="checkbox" id="hideScore" onclick="event.stopPropagation();">
+      <span>🙈 نمایش ندادن نمره به دانش‌آموز</span>
+    </div>
+    <div id="private-section" style="display:none;margin-top:10px">
+      <label>دانش‌آموزان مجاز:</label>
+      <input type="text" id="allowedStudentInput" placeholder="نام">
+      <input type="text" id="allowedStudentNid" class="nid" placeholder="کد ملی" inputmode="numeric" maxlength="10">
+      <button class="small primary" onclick="addAllowedStudent()">➕ افزودن</button>
+      <div id="allowed-list"></div>
+    </div>
+    <hr>
+    <div class="nav-bar" style="margin-bottom:10px">
+      <button class="small" onclick="loadFromBank()">📚 بارگذاری از بانک</button>
+    </div>
+    <div id="questions-container"></div>
+    <button onclick="addQuestion()">➕ افزودن سؤال</button>
+    <div class="nav-bar">
+      <button class="primary" onclick="saveExam()">💾 ذخیره آزمون</button>
+      <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-results-list" class="screen">
+  <div class="card">
+    <h2>📊 نتایج دانش‌آموزان</h2>
+    <div class="filter-bar">
+      <input type="text" id="resultsSearch" placeholder="🔍 نام یا کد ملی..." oninput="renderResults()">
+      <select id="resultsFilter" onchange="renderResults()">
+        <option value="">همه</option>
+        <option value="passed">✅ قبول (≥۷۰٪)</option>
+        <option value="failed">❌ رد (&lt;۷۰٪)</option>
+        <option value="cheated">🚫 تقلب</option>
+      </select>
+    </div>
+    <div id="results-list"></div>
+    <div class="nav-bar">
+      <button class="primary" onclick="exportResultsCSV()">📤 خروجی CSV</button>
+      <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<!-- دانش‌آموز -->
+<div id="screen-student" class="screen">
+  <div class="card">
+    <h2>🎓 ورود دانش‌آموز</h2>
+    <div id="student-private-note"></div>
+    <label>نام و نام خانوادگی:</label>
+    <input type="text" id="studentName" placeholder="نام شما">
+    <label>کد ملی (۱۰ رقم):</label>
+    <input type="text" id="studentNid" class="nid" placeholder="۱۰ رقم" inputmode="numeric" maxlength="10">
+    <label>آزمون:</label>
+    <select id="examSelect"></select>
+    <div class="nav-bar">
+      <button class="primary" onclick="prepareExamStart()">🚀 شروع آزمون</button>
+      <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    </div>
+    <div class="msg err" id="studentMsg"></div>
+  </div>
+</div>
+
+<div id="screen-exam-warning" class="screen">
+  <div class="card">
+    <h2>⚠️ توجه مهم</h2>
+    <div class="warning-banner">
+      🔴 خاموش شدن گوشی، رفتن به برنامهٔ دیگر، یا بستن مرورگر<br>
+      باعث <strong>غیرفعال شدن فوری آزمون</strong> و <strong>نمرهٔ صفر</strong> می‌شود.
+    </div>
+    <div class="nav-bar">
+      <button class="primary" onclick="beginExamSession()">✅ متوجه شدم</button>
+      <button class="back-btn" onclick="goBack()">⬅️ بازگشت</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-exam-take" class="screen">
+  <div class="card">
+    <div class="warning-banner">⚠️ خاموش شدن گوشی = غیرفعال شدن فوری آزمون</div>
+    <h2 id="examTitleDisplay"></h2>
+    <div class="progress-bar"><div class="progress-fill" id="examProgress"></div></div>
+    <p id="questionCounter" style="text-align:center;color:var(--muted);font-size:.85rem;margin-bottom:8px"></p>
+    <div id="question-display"></div>
+    <div class="nav-bar">
+      <button class="back-btn" onclick="prevQuestion()" id="prevBtn" style="display:none">⬅️ سؤال قبلی</button>
+      <button class="primary" onclick="nextQuestion()" id="nextBtn">سؤال بعدی</button>
+    </div>
+  </div>
+</div>
+
+<div id="screen-cheated" class="screen">
+  <div class="card cheat-screen">
+    <div class="icon">🚫</div>
+    <div class="title">آزمون غیرفعال شد</div>
+    <p style="color:var(--muted);font-size:.9rem;line-height:1.8">به دلیل تلاش برای تقلب، آزمون شما غیرفعال شد و <strong style="color:var(--pink)">نمرهٔ صفر</strong> ثبت گردید.</p>
+    <button class="primary" onclick="goBack()" style="margin-top:20px">بازگشت</button>
+  </div>
+</div>
+
+<div id="screen-result" class="screen">
+  <div class="card">
+    <h2>🎉 پایان آزمون</h2>
+    <div class="big-result" id="resultDisplay"></div>
+    <button class="primary" onclick="goBack()">بازگشت</button>
+  </div>
+</div>
+
+<div class="loading-overlay" id="loadingOverlay"><div class="spinner"></div><p>در حال پردازش...</p></div>
+<div class="toast-container" id="toastContainer"></div>
+
+</div>
+
+<script>
+// ===== IndexedDB =====
+const IDB_NAME='amarvoid_media', IDB_VER=1, IDB_STORE='receipts';
+let idbPromise=null;
+function idbOpen(){
+  if(idbPromise) return idbPromise;
+  idbPromise = new Promise((res,rej)=>{
+    if(!window.indexedDB){ rej(new Error('no-idb')); return; }
+    const r = indexedDB.open(IDB_NAME, IDB_VER);
+    r.onupgradeneeded = e=>{ const db=e.target.result; if(!db.objectStoreNames.contains(IDB_STORE)) db.createObjectStore(IDB_STORE,{keyPath:'id'}); };
+    r.onsuccess = ()=>res(r.result);
+    r.onerror = ()=>rej(r.error);
+  });
+  return idbPromise;
+}
+async function idbSave(id,data){
+  try{ const db=await idbOpen(); return new Promise((res,rej)=>{ const tx=db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).put({id,data,ts:Date.now()}); tx.oncomplete=()=>res(true); tx.onerror=()=>rej(tx.error); }); }
+  catch(e){ console.warn('idbSave fail',e); return false; }
+}
+async function idbGet(id){
+  try{ const db=await idbOpen(); return new Promise((res,rej)=>{ const tx=db.transaction(IDB_STORE,'readonly'); const req=tx.objectStore(IDB_STORE).get(id); req.onsuccess=()=>res(req.result?.data||null); req.onerror=()=>rej(req.error); }); }
+  catch(e){ console.warn('idbGet fail',e); return null; }
+}
+async function idbDel(id){
+  try{ const db=await idbOpen(); return new Promise((res,rej)=>{ const tx=db.transaction(IDB_STORE,'readwrite'); tx.objectStore(IDB_STORE).delete(id); tx.oncomplete=()=>res(true); tx.onerror=()=>rej(tx.error); }); }
+  catch(e){ return false; }
+}
+
+// ===== ثابت‌ها =====
+const ADMIN_PASSWORD='amir13921392';
+const KEYS={teachers:'amarvoid_teachers',exams:'amarvoid_exams',results:'amarvoid_results',requests:'amarvoid_requests',messages:'amarvoid_messages',questionBank:'amarvoid_question_bank'};
+const DUR={'3days':{ms:3*24*60*60*1000,label:'۳ روز'},'1year':{ms:365*24*60*60*1000,label:'۱ سال'}};
+const PD='۰۱۲۳۴۵۶۷۸۹';
+
+let currentTeacher=null, adminLoggedIn=false, examState=null, pendingResultScreen=null;
+let pendingExam=null, pendingStudentName='', pendingStudentNid='', currentReceipt=null;
+let currentViewingMessage=null, examTimerInterval=null, examRemainingSeconds=0;
+let composeMode='admin'; // 'admin' | 'teacher' | 'reply-admin' | 'reply-teacher'
+
+// ===== کمکی =====
+function escAttr(s){ return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+function toPersian(n){ return String(n).replace(/\d/g,d=>PD[+d]); }
+function toEnglishDigits(s){ return String(s).replace(/[۰-۹]/g,d=>PD.indexOf(d)).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)); }
+function cleanDigits(s){ return toEnglishDigits(s).replace(/[^\d]/g,''); }
+function formatNid(id){ const c=cleanDigits(id); if(c.length!==10) return c; return c.replace(/(\d{3})(\d{3})(\d{4})/,'$1-$2-$3'); }
+
+function validateNationalId(id){
+  const c=cleanDigits(id);
+  if(!c) return {ok:false,msg:'کد ملی را وارد کنید'};
+  if(c.length!==10) return {ok:false,msg:'کد ملی باید ۱۰ رقم باشد'};
+  if(/^(\d)\1{9}$/.test(c)) return {ok:false,msg:'کد ملی نامعتبر است'};
+  const check=parseInt(c[9]);
+  let sum=0;
+  for(let i=0;i<9;i++) sum+=parseInt(c[i])*(10-i);
+  const rem=sum%11;
+  const valid=(rem<2 && check===rem)||(rem>=2 && check===11-rem);
+  return valid ? {ok:true} : {ok:false,msg:'کد ملی نامعتبر است'};
+}
+
+function toast(msg,type='info'){
+  const c=document.getElementById('toastContainer');
+  if(!c) return;
+  const el=document.createElement('div');
+  el.className='toast '+type;
+  el.textContent=msg;
+  c.appendChild(el);
+  setTimeout(()=>el.remove(), 3000);
+}
+function showLoading(t){ const o=document.getElementById('loadingOverlay'); if(!o) return; o.querySelector('p').textContent=t||'در حال پردازش...'; o.classList.add('show'); }
+function hideLoading(){ const o=document.getElementById('loadingOverlay'); if(o) o.classList.remove('show'); }
+
+// ===== ذخیره‌سازی =====
+function getTeachers(){ try{return JSON.parse(localStorage.getItem(KEYS.teachers)||'[]');}catch{return [];} }
+function saveTeachers(t){ localStorage.setItem(KEYS.teachers,JSON.stringify(t)); }
+function getExams(){ try{return JSON.parse(localStorage.getItem(KEYS.exams)||'[]');}catch{return [];} }
+function saveExams(e){ localStorage.setItem(KEYS.exams,JSON.stringify(e)); }
+function getResults(){ try{return JSON.parse(localStorage.getItem(KEYS.results)||'[]');}catch{return [];} }
+function saveResults(r){ localStorage.setItem(KEYS.results,JSON.stringify(r)); }
+function getRequests(){ try{return JSON.parse(localStorage.getItem(KEYS.requests)||'[]');}catch{return [];} }
+function saveRequests(r){ localStorage.setItem(KEYS.requests,JSON.stringify(r)); }
+function getMessages(){ try{return JSON.parse(localStorage.getItem(KEYS.messages)||'[]');}catch{return [];} }
+function saveMessages(m){ localStorage.setItem(KEYS.messages,JSON.stringify(m)); }
+function getQuestionBank(){ try{return JSON.parse(localStorage.getItem(KEYS.questionBank)||'[]');}catch{return [];} }
+function saveQuestionBank(q){ localStorage.setItem(KEYS.questionBank,JSON.stringify(q)); }
+
+function genPassword(){
+  const chars='abcdefghijklmnopqrstuvwxyz';
+  const teachers=getTeachers();
+  const existing=new Set(teachers.map(t=>t.password));
+  for(let attempt=0;attempt<100;attempt++){
+    let p='';
+    for(let i=0;i<6;i++) p+=chars[Math.floor(Math.random()*chars.length)];
+    if(!existing.has(p)) return p;
+  }
+  return 'aaaaaa';
+}
+function remainingDays(expiresAt){ return Math.max(0, Math.ceil((expiresAt-Date.now())/(24*60*60*1000))); }
+function durLabel(key){ return DUR[key]?.label || '۳ روز'; }
+function formatDate(iso){
+  try{ const d=new Date(iso);
+    return toPersian(`${d.getFullYear()}/${String(d.getMonth()+1).padStart(2,'0')}/${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`);
+  }catch{ return '—'; }
+}
+
+function getStorageInfo(){
+  let size=0;
+  for(const k of Object.keys(localStorage)){
+    if(k.startsWith('amarvoid_')) size+=(localStorage.getItem(k)||'').length;
+  }
+  const limit=5*1024*1024;
+  return { kb:(size/1024).toFixed(1), percent:Math.min(100,(size/limit*100)).toFixed(1) };
+}
+function updateStorageIndicator(){
+  const info=getStorageInfo();
+  const l=document.getElementById('storageLabel'), f=document.getElementById('storageFill');
+  if(l) l.textContent=`${info.kb} کیلوبایت (${info.percent}٪)`;
+  if(f) f.style.width=info.percent+'%';
+}
+
+// ===== ناوبری =====
+function show(id,opts={}){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  const target=document.getElementById(id);
+  if(!target){ console.warn('screen not found:',id); return; }
+  target.classList.add('active');
+  window.scrollTo(0,0);
+  if(!opts.noHistory){
+    if(opts.replace) history.replaceState({screen:id},'','#'+id);
+    else history.pushState({screen:id},'','#'+id);
+  }
+  if(!opts.skipLoad){
+    if(id==='screen-admin-panel'){ loadTeachersList(); loadAdminDashboard(); updateAdminBadges(); }
+    else if(id==='screen-admin-requests'){ renderAdminRequestsList(); }
+    else if(id==='screen-admin-messages'){ renderAdminMessages(); }
+    else if(id==='screen-teacher-panel'){ loadTeacherPanel(); }
+    else if(id==='screen-teacher-messages'){ renderTeacherMessages(); }
+    else if(id==='screen-question-bank'){ renderQuestionBank(); }
+    else if(id==='screen-results-list'){ renderResults(); }
+  }
+}
+function goBack(){ if(history.length>1) history.back(); else show('screen-choice'); }
+
+history.replaceState({screen:'screen-choice'},'','#screen-choice');
+window.addEventListener('popstate', e=>{
+  if(pendingResultScreen){ const t=pendingResultScreen; pendingResultScreen=null; show(t); return; }
+  if(examState && examState.active){
+    if(!examState.exam.disableBackToPrev && examState.currentQ>0){ examState.currentQ--; renderQuestion(); }
+    history.pushState({screen:'screen-exam-take'},'','#exam');
+    return;
+  }
+  const target=e.state?.screen;
+  if(!target || !document.getElementById(target)){ show('screen-choice',{noHistory:true}); return; }
+  const needsAdmin=['screen-admin-panel','screen-admin-requests','screen-admin-messages','screen-compose-message'].includes(target);
+  const needsTeacher=['screen-teacher-panel','screen-teacher-messages','screen-question-bank','screen-results-list'].includes(target);
+  if(needsAdmin && !adminLoggedIn){ show('screen-choice',{noHistory:true}); return; }
+  if(needsTeacher && !currentTeacher){ show('screen-choice',{noHistory:true}); return; }
+  if(target==='screen-exam-take' && !examState){ show('screen-choice',{noHistory:true}); return; }
+  show(target,{noHistory:true});
+});
+
+// ===== تم =====
+document.getElementById('themeToggle').addEventListener('click',()=>{
+  const cur=document.documentElement.getAttribute('data-theme');
+  const next=cur==='dark'?'light':'dark';
+  document.documentElement.setAttribute('data-theme',next);
+  localStorage.setItem('theme',next);
+  document.getElementById('themeToggle').textContent=next==='dark'?'🌙':'☀️';
+});
+(function initTheme(){ const t=document.documentElement.getAttribute('data-theme'); document.getElementById('themeToggle').textContent=t==='dark'?'🌙':'☀️'; })();
+
+// ===== فشرده‌سازی تصویر =====
+function compressImage(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=ev=>{
+      const img=new Image();
+      img.onload=()=>{
+        try{
+          const attempts=[{max:900,q:.75,target:150},{max:700,q:.65,target:100},{max:600,q:.5,target:70},{max:500,q:.4,target:50},{max:400,q:.3,target:30}];
+          for(const att of attempts){
+            let w=img.width,h=img.height;
+            if(w>att.max||h>att.max){ if(w>h){h=h*att.max/w;w=att.max;} else {w=w*att.max/h;h=att.max;} }
+            const canvas=document.createElement('canvas');
+            canvas.width=w; canvas.height=h;
+            canvas.getContext('2d').drawImage(img,0,0,w,h);
+            const dataUrl=canvas.toDataURL('image/jpeg',att.q);
+            const sizeKB=(dataUrl.length*0.75)/1024;
+            if(sizeKB<=att.target || att===attempts[attempts.length-1]){ resolve(dataUrl); return; }
+          }
+        }catch(e){ reject(new Error('خطا در فشرده‌سازی')); }
+      };
+      img.onerror=()=>reject(new Error('فایل تصویر نامعتبر است'));
+      img.src=ev.target.result;
+    };
+    reader.onerror=()=>reject(new Error('خطا در خواندن فایل'));
+    reader.readAsDataURL(file);
+  });
+}
+
+// ===== درخواست‌ها =====
+function submitFreeRequest(){
+  const name=document.getElementById('freeName').value.trim();
+  const nidRaw=document.getElementById('freeNid').value;
+  const msg=document.getElementById('freeMsg');
+  if(!name||name.length<3){ msg.textContent='⚠️ نام کامل خود را وارد کنید'; msg.className='msg err'; return; }
+  const nc=validateNationalId(nidRaw);
+  if(!nc.ok){ msg.textContent='⚠️ '+nc.msg; msg.className='msg err'; return; }
+  const nid=cleanDigits(nidRaw);
+  const existing=getRequests().find(r=>cleanDigits(r.nationalId||'')===nid && r.status==='pending');
+  if(existing){ msg.textContent='⚠️ قبلاً درخواست ثبت کرده‌اید'; msg.className='msg err'; return; }
+  const reqs=getRequests();
+  reqs.push({id:'req_'+Date.now(),type:'free',name,nationalId:nid,receipt:null,status:'pending',password:null,createdAt:new Date().toISOString()});
+  saveRequests(reqs);
+  document.getElementById('freeName').value='';
+  document.getElementById('freeNid').value='';
+  msg.innerHTML='✅ درخواست ثبت شد!<br>از بخش «بررسی وضعیت» رمز را بگیرید.';
+  msg.className='msg ok';
+  toast('✅ درخواست رایگان ثبت شد','success');
+}
+
+async function handleReceipt(event){
+  const file=event.target.files[0];
+  if(!file) return;
+  if(file.size>10*1024*1024){ toast('⚠️ فایل بزرگ‌تر از ۱۰ مگابایت','error'); event.target.value=''; return; }
+  showLoading('در حال فشرده‌سازی...');
+  try{
+    currentReceipt=await compressImage(file);
+    const sizeKB=(currentReceipt.length*0.75)/1024;
+    const p=document.getElementById('receiptPreview');
+    p.src=currentReceipt; p.style.display='block';
+    const z=document.getElementById('uploadZone');
+    z.classList.add('has-file');
+    z.innerHTML=`<p style="color:var(--green);font-size:.85rem">✅ تصویر انتخاب شد (${sizeKB.toFixed(0)} KB)</p>`;
+    toast(`✅ تصویر بارگذاری شد (${sizeKB.toFixed(0)} KB)`,'success');
+  }catch(err){
+    console.error(err);
+    toast('⚠️ '+(err.message||'خطا در پردازش'),'error');
+    event.target.value='';
+  }finally{ hideLoading(); }
+}
+
+async function submitPaidRequest(){
+  const name=document.getElementById('paidName').value.trim();
+  const nidRaw=document.getElementById('paidNid').value;
+  const msg=document.getElementById('paidMsg');
+  if(!name||name.length<3){ msg.textContent='⚠️ نام کامل خود را وارد کنید'; msg.className='msg err'; return; }
+  const nc=validateNationalId(nidRaw);
+  if(!nc.ok){ msg.textContent='⚠️ '+nc.msg; msg.className='msg err'; return; }
+  if(!currentReceipt){ msg.textContent='⚠️ لطفاً تصویر فیش را آپلود کنید'; msg.className='msg err'; return; }
+  const nid=cleanDigits(nidRaw);
+  const existing=getRequests().find(r=>cleanDigits(r.nationalId||'')===nid && r.status==='pending');
+  if(existing){ msg.textContent='⚠️ قبلاً درخواست ثبت کرده‌اید'; msg.className='msg err'; return; }
+
+  const reqId='req_'+Date.now();
+  showLoading('در حال ذخیره‌سازی...');
+  const saved=await idbSave(reqId,currentReceipt);
+  let storedAs='indexeddb';
+  if(!saved){
+    // fallback به localStorage اگر IDB نبود
+    try{
+      const key='amarvoid_receipt_'+reqId;
+      localStorage.setItem(key, currentReceipt);
+      storedAs=key;
+    }catch(e){
+      hideLoading();
+      msg.textContent='⚠️ خطا در ذخیره‌سازی تصویر'; msg.className='msg err'; return;
+    }
+  }
+  hideLoading();
+
+  const reqs=getRequests();
+  reqs.push({id:reqId,type:'paid',name,nationalId:nid,receipt:storedAs,status:'pending',password:null,createdAt:new Date().toISOString()});
+  saveRequests(reqs);
+  document.getElementById('paidName').value='';
+  document.getElementById('paidNid').value='';
+  document.getElementById('receiptPreview').style.display='none';
+  document.getElementById('uploadZone').classList.remove('has-file');
+  document.getElementById('uploadZone').innerHTML='<div class="icon">📷</div><p>کلیک کنید</p>';
+  document.getElementById('receiptInput').value='';
+  currentReceipt=null;
+  msg.innerHTML='✅ درخواست ثبت شد!<br>از بخش «بررسی وضعیت» رمز را بگیرید.';
+  msg.className='msg ok';
+  toast('✅ درخواست پرداختی ثبت شد','success');
+}
+
+function checkRequest(){
+  const q=document.getElementById('checkName').value.trim();
+  const result=document.getElementById('checkResult');
+  if(!q){ result.innerHTML='<div class="msg err">⚠️ نام یا کد ملی را وارد کنید</div>'; return; }
+  const qClean=cleanDigits(q);
+  const reqs=getRequests().filter(r=>r.name===q || (qClean && cleanDigits(r.nationalId||'')===qClean));
+  if(reqs.length===0){ result.innerHTML='<div class="msg err" style="margin-top:12px">❌ درخواستی یافت نشد</div>'; return; }
+  const req=reqs[reqs.length-1];
+  if(req.status==='pending'){
+    result.innerHTML='<div style="margin-top:16px;padding:16px;background:rgba(255,159,28,.12);border:2px solid var(--orange);border-radius:12px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">⏳</div><div style="color:var(--orange);font-weight:700">در انتظار تایید مدیر</div></div>';
+  }else if(req.status==='approved'){
+    result.innerHTML=`<div class="password-reveal" style="margin-top:16px"><div class="label">🎉 تایید شد!</div><div class="label">رمز ورود شما:</div><div class="value">${escAttr(req.password)}</div><div class="hint">اشتراک: ${req.type==='paid'?'۱ ساله':'۳ روزه'}</div><button class="small success" onclick="copyToClipboard('${escAttr(req.password)}')" style="margin-top:10px">📋 کپی رمز</button></div>`;
+  }else{
+    result.innerHTML='<div style="margin-top:16px;padding:16px;background:rgba(255,42,109,.12);border:2px solid var(--pink);border-radius:12px;text-align:center"><div style="font-size:2rem;margin-bottom:8px">❌</div><div style="color:var(--pink);font-weight:700">درخواست رد شد</div></div>';
+  }
+}
+
+function copyToClipboard(text){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(()=>toast('📋 کپی شد!','success')).catch(()=>fallbackCopy(text));
+  }else fallbackCopy(text);
+}
+function fallbackCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text; ta.style.position='fixed'; ta.style.opacity='0';
+  document.body.appendChild(ta); ta.select();
+  try{ document.execCommand('copy'); toast('📋 کپی شد!','success'); }catch(e){ toast('خطا در کپی','error'); }
+  ta.remove();
+}
+
+// ===== مدیر =====
+function adminLogin(){
+  const pass=document.getElementById('adminPass').value;
+  const msg=document.getElementById('adminLoginMsg');
+  if(pass===ADMIN_PASSWORD){
+    adminLoggedIn=true;
+    document.getElementById('adminPass').value='';
+    msg.textContent=''; msg.className='msg';
+    show('screen-admin-panel');
+    toast('✅ خوش آمدید','success');
+  }else{
+    msg.textContent='❌ رمز اشتباه'; msg.className='msg err';
+  }
+}
+function adminLogout(){ adminLoggedIn=false; show('screen-choice',{replace:true}); }
+
+function loadAdminDashboard(){
+  const teachers=getTeachers(), exams=getExams(), results=getResults(), reqs=getRequests(), msgs=getMessages();
+  const active=teachers.filter(t=>Date.now()<t.expiresAt).length;
+  const unread=msgs.filter(m=>m.to==='admin'&&!m.read).length;
+  document.getElementById('adminDash').innerHTML=`
+    <div class="dash-card cyan"><div class="dash-num">${toPersian(teachers.length)}</div><div class="dash-label">کل معلمان</div></div>
+    <div class="dash-card green"><div class="dash-num">${toPersian(active)}</div><div class="dash-label">فعال</div></div>
+    <div class="dash-card purple"><div class="dash-num">${toPersian(exams.length)}</div><div class="dash-label">آزمون‌ها</div></div>
+    <div class="dash-card orange"><div class="dash-num">${toPersian(results.length)}</div><div class="dash-label">شرکت‌کنندگان</div></div>
+    <div class="dash-card pink"><div class="dash-num">${toPersian(reqs.filter(r=>r.status==='pending').length)}</div><div class="dash-label">در انتظار</div></div>
+    <div class="dash-card yellow"><div class="dash-num">${toPersian(unread)}</div><div class="dash-label">پیام نخوانده</div></div>`;
+  updateStorageIndicator();
+}
+function updateAdminBadges(){
+  const pending=getRequests().filter(r=>r.status==='pending').length;
+  const b1=document.getElementById('pendingBadge');
+  if(b1){ b1.textContent=toPersian(pending); b1.style.display=pending>0?'inline-block':'none'; }
+  const unread=getMessages().filter(m=>m.to==='admin'&&!m.read).length;
+  const b2=document.getElementById('adminMsgBadge');
+  if(b2){ b2.textContent=toPersian(unread); b2.style.display=unread>0?'inline-block':'none'; }
+}
+function updateTeacherBadge(){
+  if(!currentTeacher) return;
+  const myId='teacher:'+currentTeacher.id;
+  const unread=getMessages().filter(m=>(m.to===myId||m.to==='all')&&!m.read&&m.from!==myId).length;
+  const b=document.getElementById('teacherMsgBadge');
+  if(b){ b.textContent=toPersian(unread); b.style.display=unread>0?'inline-block':'none'; }
+}
+
+function showAddTeacherForm(){
+  document.getElementById('add-teacher-form').style.display='block';
+  document.getElementById('tName').value='';
+  document.getElementById('tNid').value='';
+  document.getElementById('tDuration').value='3days';
+  document.getElementById('createTeacherMsg').textContent='';
+  document.getElementById('createTeacherMsg').className='msg';
+}
+function cancelAddTeacher(){ document.getElementById('add-teacher-form').style.display='none'; }
+
+function createTeacher(){
+  const name=document.getElementById('tName').value.trim();
+  const nidRaw=document.getElementById('tNid').value;
+  const durationKey=document.getElementById('tDuration').value;
+  const duration=DUR[durationKey];
+  const msg=document.getElementById('createTeacherMsg');
+  if(!name){ msg.textContent='⚠️ نام معلم را وارد کنید'; msg.className='msg err'; return; }
+  const nc=validateNationalId(nidRaw);
+  if(!nc.ok){ msg.textContent='⚠️ '+nc.msg; msg.className='msg err'; return; }
+  const nid=cleanDigits(nidRaw);
+  const teachers=getTeachers();
+  if(teachers.some(t=>cleanDigits(t.nationalId||'')===nid)){ msg.textContent='⚠️ این کد ملی قبلاً ثبت شده'; msg.className='msg err'; return; }
+  const password=genPassword();
+  teachers.push({id:'t_'+Date.now(),name,nationalId:nid,password,durationKey,createdAt:Date.now(),expiresAt:Date.now()+duration.ms});
+  saveTeachers(teachers);
+  msg.innerHTML=`✅ ثبت شد<br>رمز: <span class="teacher-pass">${password}</span><br>مدت: <strong>${duration.label}</strong>`;
+  msg.className='msg ok';
+  toast('✅ معلم جدید اضافه شد','success');
+  loadTeachersList();
+  loadAdminDashboard();
+  updateAdminBadges();
+}
+
+function loadTeachersList(){
+  const search=(document.getElementById('teacherSearch')?.value||'').trim().toLowerCase();
+  let teachers=getTeachers();
+  if(search){
+    const sClean=cleanDigits(search);
+    teachers=teachers.filter(t=>t.name.toLowerCase().includes(search)||(sClean&&cleanDigits(t.nationalId||'').includes(sClean)));
+  }
+  const list=document.getElementById('teachers-list');
+  if(!list) return;
+  if(teachers.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:10px;font-size:.85rem">هیچ معلمی یافت نشد</p>'; return; }
+  list.innerHTML=teachers.map(t=>{
+    const days=remainingDays(t.expiresAt), expired=days===0;
+    const bc=expired?'expired':days<=1?'warning':'active';
+    const bt=expired?'❌ منقضی شده':`${toPersian(days)} روز دیگر`;
+    const dk=t.durationKey||'3days', dc=dk==='1year'?'year':'short';
+    return `<div class="item-box"><div class="teacher-item"><div class="teacher-info"><div class="teacher-name">${escAttr(t.name)}</div><div class="teacher-meta">🔑 <span class="teacher-pass" onclick="copyToClipboard('${escAttr(t.password)}')">${escAttr(t.password)}</span> <span class="dur-badge ${dc}">${durLabel(dk)}</span></div><div class="teacher-meta">🪪 <span class="request-nid">${toPersian(formatNid(t.nationalId||''))}</span></div><div class="expiry-badge ${bc}">${bt}</div></div><div><button class="small primary" onclick="renewTeacher('${t.id}')">🔄</button><button class="small" onclick="resetTeacherPass('${t.id}')">🔑</button><button class="small danger" onclick="deleteTeacher('${t.id}')">🗑</button></div></div></div>`;
+  }).join('');
+}
+
+function renewTeacher(id){
+  const teachers=getTeachers(); const t=teachers.find(x=>x.id===id); if(!t) return;
+  const choice=prompt(`مدت تمدید برای «${t.name}»:\n۱ = ۳ روز\n۲ = ۱ سال`,'1');
+  if(!choice) return;
+  const key=choice==='2'?'1year':'3days';
+  t.expiresAt=Date.now()+DUR[key].ms; t.durationKey=key;
+  saveTeachers(teachers); loadTeachersList(); loadAdminDashboard();
+  toast(`✅ تمدید شد (${DUR[key].label})`,'success');
+}
+function resetTeacherPass(id){
+  const teachers=getTeachers(); const t=teachers.find(x=>x.id===id); if(!t) return;
+  if(!confirm(`رمز جدید برای «${t.name}»؟`)) return;
+  t.password=genPassword(); saveTeachers(teachers); loadTeachersList();
+  toast(`🔑 رمز جدید: ${t.password}`,'success');
+}
+function deleteTeacher(id){
+  if(!confirm('حذف این معلم؟')) return;
+  saveTeachers(getTeachers().filter(t=>t.id!==id));
+  loadTeachersList(); loadAdminDashboard(); updateAdminBadges();
+  toast('🗑 حذف شد','info');
+}
+function bulkDeleteExpiredTeachers(){
+  const teachers=getTeachers();
+  const expired=teachers.filter(t=>Date.now()>t.expiresAt);
+  if(expired.length===0){ toast('معلم منقضی نیست','info'); return; }
+  if(!confirm(`${expired.length} معلم حذف شوند؟`)) return;
+  saveTeachers(teachers.filter(t=>Date.now()<=t.expiresAt));
+  loadTeachersList(); loadAdminDashboard();
+  toast(`🗑 ${toPersian(expired.length)} حذف شد`,'success');
+}
+
+// ===== درخواست‌های مدیر =====
+async function renderAdminRequestsList(){
+  const reqs=getRequests();
+  document.getElementById('requestStats').innerHTML=`
+    <div class="stat-mini total"><div class="stat-mini-num">${toPersian(reqs.length)}</div><div class="stat-mini-label">کل</div></div>
+    <div class="stat-mini pending"><div class="stat-mini-num">${toPersian(reqs.filter(r=>r.status==='pending').length)}</div><div class="stat-mini-label">در انتظار</div></div>
+    <div class="stat-mini approved"><div class="stat-mini-num">${toPersian(reqs.filter(r=>r.status==='approved').length)}</div><div class="stat-mini-label">تایید</div></div>
+    <div class="stat-mini rejected"><div class="stat-mini-num">${toPersian(reqs.filter(r=>r.status==='rejected').length)}</div><div class="stat-mini-label">رد</div></div>`;
+  const search=(document.getElementById('requestSearch')?.value||'').trim().toLowerCase();
+  const filter=document.getElementById('requestFilter')?.value||'';
+  const typeFilter=document.getElementById('requestTypeFilter')?.value||'';
+  let filtered=reqs;
+  if(search){
+    const sClean=cleanDigits(search);
+    filtered=filtered.filter(r=>r.name.toLowerCase().includes(search)||(sClean&&cleanDigits(r.nationalId||'').includes(sClean)));
+  }
+  if(filter) filtered=filtered.filter(r=>r.status===filter);
+  if(typeFilter) filtered=filtered.filter(r=>r.type===typeFilter);
+
+  const list=document.getElementById('requests-list');
+  if(filtered.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:14px">درخواستی یافت نشد</p>'; return; }
+
+  list.innerHTML=filtered.slice().reverse().map(r=>{
+    const typeLabel=r.type==='paid'?'💳 ۱ ساله':'🎁 ۳ روزه';
+    const statusLabel=r.status==='pending'?'⏳ در انتظار':r.status==='approved'?'✅ تایید':'❌ رد';
+    let actions='';
+    if(r.status==='pending'){
+      actions=`<div style="margin-top:10px"><label style="font-size:.78rem;margin-top:6px">رمز:</label><input type="text" id="pass_${r.id}" placeholder="رمز دلخواه یا خالی = خودکار" style="font-family:'Courier New',monospace;letter-spacing:2px"><div class="nav-bar"><button class="success small" onclick="approveRequest('${r.id}')">✅ تایید</button><button class="danger small" onclick="rejectRequest('${r.id}')">❌ رد</button></div></div>`;
+    }else if(r.status==='approved'){
+      actions=`<div style="margin-top:8px"><span style="color:var(--green);font-size:.8rem">رمز: </span><span class="teacher-pass" onclick="copyToClipboard('${escAttr(r.password)}')">${escAttr(r.password)}</span> <button class="small danger" onclick="deleteRequest('${r.id}')">🗑</button></div>`;
+    }else{
+      actions=`<button class="small danger" onclick="deleteRequest('${r.id}')" style="margin-top:8px">🗑 حذف</button>`;
+    }
+    const receiptHTML=r.receipt?`<div style="margin-top:8px"><div style="font-size:.72rem;color:var(--muted);margin-bottom:4px">📷 فیش:</div><img id="receipt_${r.id}" class="request-receipt" onclick="enlargeReceipt('${r.id}')" alt="بارگذاری..."></div>`:'';
+    return `<div class="request-item"><div class="request-header"><div><span class="request-type ${r.type}">${typeLabel}</span> <span style="margin-right:6px;font-weight:700;font-size:.88rem">${escAttr(r.name)}</span></div><span class="request-status ${r.status}">${statusLabel}</span></div><div style="font-size:.74rem;color:var(--muted);margin-bottom:4px">🪪 کد ملی: <span class="request-nid">${toPersian(formatNid(r.nationalId||''))}</span></div><div style="font-size:.72rem;color:var(--muted)">📅 ${formatDate(r.createdAt)}</div>${receiptHTML}${actions}</div>`;
+  }).join('');
+
+  // بارگذاری async تصاویر
+  for(const r of filtered){
+    if(!r.receipt) continue;
+    const img=document.getElementById('receipt_'+r.id);
+    if(!img) continue;
+    let dataUrl=null;
+    if(r.receipt==='indexeddb') dataUrl=await idbGet(r.id);
+    else if(r.receipt.startsWith('data:')) dataUrl=r.receipt;
+    else if(r.receipt.startsWith('amarvoid_receipt_')) dataUrl=localStorage.getItem(r.receipt);
+    if(dataUrl) img.src=dataUrl;
+    else { img.alt='تصویر یافت نشد'; img.style.background='rgba(255,42,109,.1)'; img.style.padding='20px'; }
+  }
+}
+
+function approveRequest(id){
+  const reqs=getRequests(); const req=reqs.find(r=>r.id===id);
+  if(!req || req.status!=='pending'){ toast('این درخواست قبلاً بررسی شده','warning'); return; }
+  const input=document.getElementById('pass_'+id);
+  let password=input?input.value.trim():'';
+  if(!password) password=genPassword();
+  const teachers=getTeachers();
+  if(teachers.some(t=>t.password===password)){ toast('⚠️ این رمز قبلاً استفاده شده','error'); return; }
+  const dk=req.type==='paid'?'1year':'3days';
+  const duration=DUR[dk];
+  const newTeacher={id:'t_'+Date.now(),name:req.name,nationalId:req.nationalId||'',password,durationKey:dk,createdAt:Date.now(),expiresAt:Date.now()+duration.ms};
+  teachers.push(newTeacher);
+  saveTeachers(teachers);
+  req.status='approved'; req.password=password;
+  saveRequests(reqs);
+  const msgs=getMessages();
+  msgs.push({id:'msg_'+Date.now(),from:'admin',to:'teacher:'+newTeacher.id,subject:'🎉 خوش آمدید',body:`سلام ${req.name} عزیز،\nحساب شما ساخته شد.\n\n🔑 رمز: ${password}\n📅 اشتراک: ${duration.label}\n\nاز پنل معلم می‌توانید آزمون بسازید.`,read:false,createdAt:new Date().toISOString()});
+  saveMessages(msgs);
+  toast(`✅ حساب «${req.name}» ساخته شد — رمز: ${password}`,'success');
+  renderAdminRequestsList();
+  loadTeachersList();
+}
+function rejectRequest(id){
+  if(!confirm('رد این درخواست؟')) return;
+  const reqs=getRequests(); const req=reqs.find(r=>r.id===id);
+  if(!req) return;
+  req.status='rejected'; saveRequests(reqs);
+  toast('❌ رد شد','warning');
+  renderAdminRequestsList();
+}
+async function deleteRequest(id){
+  if(!confirm('حذف این درخواست؟')) return;
+  const reqs=getRequests();
+  const req=reqs.find(r=>r.id===id);
+  if(req && req.receipt){
+    if(req.receipt==='indexeddb') await idbDel(id);
+    else if(req.receipt.startsWith('amarvoid_receipt_')) localStorage.removeItem(req.receipt);
+  }
+  saveRequests(reqs.filter(r=>r.id!==id));
+  toast('🗑 حذف شد','info');
+  renderAdminRequestsList();
+}
+async function enlargeReceipt(id){
+  const req=getRequests().find(r=>r.id===id);
+  if(!req || !req.receipt){ toast('تصویر نیست','error'); return; }
+  let dataUrl=null;
+  if(req.receipt==='indexeddb') dataUrl=await idbGet(id);
+  else if(req.receipt.startsWith('data:')) dataUrl=req.receipt;
+  else if(req.receipt.startsWith('amarvoid_receipt_')) dataUrl=localStorage.getItem(req.receipt);
+  if(!dataUrl){ toast('تصویر یافت نشد','error'); return; }
+  const o=document.createElement('div');
+  o.className='request-receipt-enlarged';
+  o.onclick=()=>o.remove();
+  const img=document.createElement('img');
+  img.src=dataUrl;
+  o.appendChild(img);
+  document.body.appendChild(o);
+}
+
+// ===== پیام‌رسانی (اصلاح‌شده) =====
+function openAdminMessages(){ show('screen-admin-messages'); }
+function openTeacherMessages(){ show('screen-teacher-messages'); }
+
+function openComposeForAdmin(){
+  composeMode='admin';
+  document.getElementById('composeTitle').textContent='✏️ ارسال پیام به معلم';
+  const teachers=getTeachers();
+  const select=document.getElementById('msgRecipient');
+  select.disabled=false;
+  select.innerHTML='<option value="all">📢 همه معلمان</option>'+teachers.map(t=>`<option value="teacher:${t.id}">👤 ${escAttr(t.name)}</option>`).join('');
+  document.getElementById('msgSubject').value='';
+  document.getElementById('msgBody').value='';
+  document.getElementById('composeMsg').textContent='';
+  show('screen-compose-message');
+}
+
+function openComposeForTeacher(){
+  if(!currentTeacher) return;
+  composeMode='teacher';
+  document.getElementById('composeTitle').textContent='✏️ پیام به مدیر';
+  const select=document.getElementById('msgRecipient');
+  select.innerHTML='<option value="admin">👨‍💼 مدیر سایت</option>';
+  select.disabled=true;
+  document.getElementById('msgSubject').value='';
+  document.getElementById('msgBody').value='';
+  document.getElementById('composeMsg').textContent='';
+  show('screen-compose-message');
+}
+
+function submitMessage(){
+  const subject=document.getElementById('msgSubject').value.trim();
+  const body=document.getElementById('msgBody').value.trim();
+  const msg=document.getElementById('composeMsg');
+  if(!subject){ msg.textContent='⚠️ عنوان را وارد کنید'; msg.className='msg err'; return; }
+  if(!body){ msg.textContent='⚠️ متن پیام را وارد کنید'; msg.className='msg err'; return; }
+
+  const msgs=getMessages();
+  let from, to;
+  if(composeMode==='teacher' || composeMode==='reply-teacher'){
+    if(!currentTeacher){ msg.textContent='⚠️ خطا'; msg.className='msg err'; return; }
+    from='teacher:'+currentTeacher.id;
+    to='admin';
+  }else if(composeMode==='reply-admin'){
+    from='admin';
+    to=document.getElementById('msgRecipient').value;
+  }else{
+    from='admin';
+    to=document.getElementById('msgRecipient').value;
+  }
+  msgs.push({id:'msg_'+Date.now(),from,to,subject,body,read:false,createdAt:new Date().toISOString()});
+  saveMessages(msgs);
+  document.getElementById('msgSubject').value='';
+  document.getElementById('msgBody').value='';
+  msg.textContent='✅ پیام ارسال شد';
+  msg.className='msg ok';
+  toast('✅ پیام ارسال شد','success');
+  setTimeout(()=>{
+    if(composeMode==='teacher'||composeMode==='reply-teacher') show('screen-teacher-messages');
+    else show('screen-admin-messages');
+  }, 600);
+}
+
+function renderAdminMessages(){
+  const msgs=getMessages();
+  const list=document.getElementById('admin-messages-list');
+  if(!list) return;
+  const relevant=msgs.filter(m=>m.to==='admin'||m.from==='admin');
+  if(relevant.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:14px">هنوز پیامی نیست</p>'; return; }
+  const teachers=getTeachers();
+  list.innerHTML=relevant.slice().reverse().map(m=>{
+    const fromLabel=m.from==='admin'?'👨‍💼 شما':'👤 '+(teachers.find(t=>'teacher:'+t.id===m.from)?.name||'ناشناس');
+    const toLabel=m.to==='all'?'📢 همه':(m.to==='admin'?'👨‍💼 شما':'👤 '+(teachers.find(t=>'teacher:'+t.id===m.to)?.name||'ناشناس'));
+    const unread=!m.read && m.from!=='admin';
+    return `<div class="msg-item ${unread?'unread':''}" onclick="viewMessage('${m.id}')"><div class="msg-head"><span class="msg-from">${fromLabel} → ${toLabel}</span><span class="msg-time">${formatDate(m.createdAt)}</span></div><div class="msg-subject">${escAttr(m.subject)}</div><div class="msg-preview">${escAttr(m.body.substring(0,60))}...</div></div>`;
+  }).join('');
+}
+
+function renderTeacherMessages(){
+  if(!currentTeacher) return;
+  const msgs=getMessages();
+  const myId='teacher:'+currentTeacher.id;
+  const relevant=msgs.filter(m=>m.to===myId||m.to==='all'||m.from===myId);
+  const list=document.getElementById('teacher-messages-list');
+  if(!list) return;
+  if(relevant.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:14px">هنوز پیامی ندارید</p>'; return; }
+  const teachers=getTeachers();
+  list.innerHTML=relevant.slice().reverse().map(m=>{
+    const fromLabel=m.from==='admin'?'👨‍💼 مدیر':'👤 '+(teachers.find(t=>'teacher:'+t.id===m.from)?.name||'شما');
+    const toLabel=m.to==='all'?'📢 همه':(m.to==='admin'?'👨‍💼 مدیر':'👤 '+(teachers.find(t=>'teacher:'+t.id===m.to)?.name||'شما'));
+    const unread=!m.read && (m.to===myId||m.to==='all') && m.from!==myId;
+    return `<div class="msg-item ${unread?'unread':''}" onclick="viewMessage('${m.id}')"><div class="msg-head"><span class="msg-from">${fromLabel} → ${toLabel}</span><span class="msg-time">${formatDate(m.createdAt)}</span></div><div class="msg-subject">${escAttr(m.subject)}</div><div class="msg-preview">${escAttr(m.body.substring(0,60))}...</div></div>`;
+  }).join('');
+}
+
+function viewMessage(id){
+  const msgs=getMessages(); const m=msgs.find(x=>x.id===id);
+  if(!m) return;
+  if(!m.read){
+    const canMark=(adminLoggedIn && (m.to==='admin'||m.from==='admin')) || (currentTeacher && (m.to==='teacher:'+currentTeacher.id||m.to==='all'||m.from==='teacher:'+currentTeacher.id));
+    if(canMark){ m.read=true; saveMessages(msgs); }
+  }
+  const teachers=getTeachers();
+  const fromLabel=m.from==='admin'?'👨‍💼 مدیر سایت':'👤 '+(teachers.find(t=>'teacher:'+t.id===m.from)?.name||'ناشناس');
+  const toLabel=m.to==='all'?'📢 همه معلمان':(m.to==='admin'?'👨‍💼 مدیر سایت':'👤 '+(teachers.find(t=>'teacher:'+t.id===m.to)?.name||'ناشناس'));
+  document.getElementById('viewMsgTitle').textContent='📩 '+m.subject;
+  document.getElementById('viewMsgContent').innerHTML=`<div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">از: <strong style="color:var(--cyan)">${fromLabel}</strong></div><div style="font-size:.8rem;color:var(--muted);margin-bottom:6px">به: <strong style="color:var(--cyan)">${toLabel}</strong></div><div style="font-size:.72rem;color:var(--muted);margin-bottom:10px">📅 ${formatDate(m.createdAt)}</div><div class="msg-body">${escAttr(m.body)}</div>`;
+  currentViewingMessage=m;
+  const replyBtn=document.getElementById('replyBtn');
+  if((currentTeacher && m.from==='admin')||(adminLoggedIn && m.from!=='admin')) replyBtn.style.display='block';
+  else replyBtn.style.display='none';
+  show('screen-view-message');
+}
+
+function replyToMessage(){
+  if(!currentViewingMessage) return;
+  const m=currentViewingMessage;
+  const wasTeacher=!!currentTeacher;
+  // برگرد به صفحهٔ قبل
+  goBack();
+  setTimeout(()=>{
+    document.getElementById('msgSubject').value='Re: '+m.subject;
+    document.getElementById('msgBody').value='\n\n---\nپیام اصلی:\n'+m.body;
+    document.getElementById('composeMsg').textContent='';
+    if(wasTeacher){
+      composeMode='reply-teacher';
+      document.getElementById('composeTitle').textContent='↩️ پاسخ به مدیر';
+      const select=document.getElementById('msgRecipient');
+      select.innerHTML='<option value="admin">👨‍💼 مدیر</option>';
+      select.disabled=true;
+    }else{
+      composeMode='reply-admin';
+      document.getElementById('composeTitle').textContent='↩️ پاسخ به معلم';
+      const teachers=getTeachers();
+      const select=document.getElementById('msgRecipient');
+      select.disabled=false;
+      select.innerHTML=teachers.map(t=>`<option value="teacher:${t.id}">👤 ${escAttr(t.name)}</option>`).join('');
+      if(m.from.startsWith('teacher:')) select.value=m.from;
+    }
+    show('screen-compose-message');
+  }, 150);
+}
+
+// ===== معلم =====
+function teacherLogin(){
+  const pass=document.getElementById('teacherPass').value.trim().toLowerCase();
+  const nidRaw=document.getElementById('teacherNid').value;
+  const msg=document.getElementById('teacherLoginMsg');
+  if(!pass){ msg.textContent='⚠️ رمز را وارد کنید'; msg.className='msg err'; return; }
+  const teachers=getTeachers();
+  const t=teachers.find(x=>x.password===pass);
+  if(!t){ msg.textContent='❌ رمز اشتباه'; msg.className='msg err'; return; }
+  if(nidRaw.trim()){
+    const nc=validateNationalId(nidRaw);
+    if(!nc.ok){ msg.textContent='⚠️ '+nc.msg; msg.className='msg err'; return; }
+    if(t.nationalId && cleanDigits(t.nationalId)!==cleanDigits(nidRaw)){ msg.textContent='❌ کد ملی مطابقت ندارد'; msg.className='msg err'; return; }
+  }
+  if(Date.now()>t.expiresAt){ msg.textContent=`⏰ مهلت حساب «${t.name}» تمام شده`; msg.className='msg err'; return; }
+  currentTeacher=t;
+  document.getElementById('teacherPass').value='';
+  document.getElementById('teacherNid').value='';
+  msg.textContent=''; msg.className='msg';
+  show('screen-teacher-panel');
+  toast('✅ خوش آمدید '+t.name,'success');
+}
+function teacherLogout(){ currentTeacher=null; show('screen-choice',{replace:true}); }
+
+function loadTeacherPanel(){
+  if(!currentTeacher){ show('screen-teacher-login'); return; }
+  document.getElementById('teacherPanelTitle').textContent='👨‍🏫 پنل '+currentTeacher.name;
+  const days=remainingDays(currentTeacher.expiresAt);
+  const dk=currentTeacher.durationKey||'3days';
+  document.getElementById('teacherExpiryDisplay').innerHTML=`<div class="expiry-badge ${days<=1?'warning':'active'}" style="width:100%;text-align:center;padding:6px">⏳ ${toPersian(days)} روز دیگر • ${durLabel(dk)}</div>`;
+
+  const myExams=getExams().filter(e=>e.teacherId===currentTeacher.id);
+  const myResults=getResults().filter(r=>r.teacherId===currentTeacher.id);
+  const nonCheated=myResults.filter(r=>!r.cheated);
+  const avgScore=nonCheated.length>0?(nonCheated.reduce((s,r)=>s+(r.score/r.total*100),0)/nonCheated.length).toFixed(0):0;
+  document.getElementById('teacherDash').innerHTML=`
+    <div class="dash-card cyan"><div class="dash-num">${toPersian(myExams.length)}</div><div class="dash-label">آزمون‌ها</div></div>
+    <div class="dash-card green"><div class="dash-num">${toPersian(myResults.length)}</div><div class="dash-label">شرکت‌کنندگان</div></div>
+    <div class="dash-card orange"><div class="dash-num">${toPersian(avgScore)}٪</div><div class="dash-label">میانگین نمره</div></div>
+    <div class="dash-card pink"><div class="dash-num">${toPersian(myResults.filter(r=>r.cheated).length)}</div><div class="dash-label">تقلب</div></div>`;
+
+  const search=(document.getElementById('examSearch')?.value||'').trim().toLowerCase();
+  const filter=document.getElementById('examFilter')?.value||'';
+  let filtered=myExams;
+  if(search) filtered=filtered.filter(e=>e.title.toLowerCase().includes(search));
+  if(filter==='private') filtered=filtered.filter(e=>e.isPrivate);
+  else if(filter==='public') filtered=filtered.filter(e=>!e.isPrivate);
+  else if(filter==='timer') filtered=filtered.filter(e=>e.durationMinutes>0);
+
+  const list=document.getElementById('exams-list');
+  if(!list) return;
+  if(filtered.length===0){
+    list.innerHTML=`<p style="color:var(--muted);text-align:center;padding:10px;font-size:.85rem">${myExams.length===0?'هنوز آزمونی نساخته‌اید':'آزمونی یافت نشد'}</p>`;
+  }else{
+    list.innerHTML=filtered.map(e=>{
+      const stats=getExamStats(e.id);
+      const tags=[];
+      if(e.isPrivate) tags.push('🔒');
+      if(e.disableBackToPrev) tags.push('🚫');
+      if(e.hideScore) tags.push('🙈');
+      if(e.durationMinutes>0) tags.push('⏱ '+toPersian(e.durationMinutes)+'د');
+      let statsHTML='';
+      if(stats && stats.total>0){
+        statsHTML=`<div class="exam-stats"><div class="exam-stat"><div class="exam-stat-num" style="color:var(--green)">${toPersian(stats.total)}</div><div class="exam-stat-label">شرکت‌کننده</div></div><div class="exam-stat"><div class="exam-stat-num" style="color:var(--cyan)">${toPersian(stats.avg)}٪</div><div class="exam-stat-label">میانگین</div></div><div class="exam-stat"><div class="exam-stat-num" style="color:var(--yellow)">${toPersian(stats.passRate)}٪</div><div class="exam-stat-label">قبولی</div></div>${stats.cheated>0?`<div class="exam-stat"><div class="exam-stat-num" style="color:var(--pink)">${toPersian(stats.cheated)}</div><div class="exam-stat-label">تقلب</div></div>`:''}</div>`;
+      }
+      return `<div class="item-box"><div class="teacher-item"><div class="teacher-info"><div class="teacher-name">${escAttr(e.title)}</div><div class="teacher-meta">${toPersian(e.questions.length)} سؤال${tags.length?' • '+tags.join(' '):''}</div>${statsHTML}</div><button class="small danger" onclick="deleteExam('${e.id}')">🗑</button></div></div>`;
+    }).join('');
+  }
+  updateTeacherBadge();
+}
+
+function getExamStats(examId){
+  const results=getResults().filter(r=>r.examId===examId);
+  if(results.length===0) return null;
+  const nonCheated=results.filter(r=>!r.cheated);
+  const avg=nonCheated.length>0?(nonCheated.reduce((s,r)=>s+(r.score/r.total*100),0)/nonCheated.length):0;
+  const passed=nonCheated.filter(r=>(r.score/r.total*100)>=70).length;
+  const passRate=nonCheated.length>0?(passed/nonCheated.length*100):0;
+  return { total:results.length, avg:avg.toFixed(0), passRate:passRate.toFixed(0), cheated:results.filter(r=>r.cheated).length };
+}
+
+function deleteExam(id){
+  if(!confirm('حذف این آزمون؟')) return;
+  saveExams(getExams().filter(e=>e.id!==id));
+  loadTeacherPanel();
+  toast('🗑 حذف شد','info');
+}
+
+// ===== بانک سؤال =====
+function openQuestionBank(){ show('screen-question-bank'); }
+function renderQuestionBank(){
+  if(!currentTeacher) return;
+  const bank=getQuestionBank().filter(q=>q.teacherId===currentTeacher.id);
+  const list=document.getElementById('bank-list');
+  if(!list) return;
+  if(bank.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:14px">بانک سؤال خالی است</p>'; return; }
+  list.innerHTML=bank.map(q=>`
+    <div class="item-box">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+        <div style="flex:1">
+          <div style="font-weight:600;font-size:.88rem;margin-bottom:4px">${escAttr(q.q)}</div>
+          <div style="font-size:.75rem;color:var(--muted)">
+            ${q.options.map((o,i)=>`<div>${toPersian(i+1)}. ${escAttr(o)} ${i===q.answer?'✅':''}</div>`).join('')}
+          </div>
+        </div>
+        <button class="small danger" onclick="deleteBankQuestion('${q.id}')">🗑</button>
+      </div>
+    </div>`).join('');
+}
+function deleteBankQuestion(id){
+  if(!confirm('حذف این سؤال؟')) return;
+  saveQuestionBank(getQuestionBank().filter(q=>q.id!==id));
+  renderQuestionBank();
+  toast('🗑 حذف شد','info');
+}
+function loadFromBank(){
+  if(!currentTeacher) return;
+  const bank=getQuestionBank().filter(q=>q.teacherId===currentTeacher.id);
+  if(bank.length===0){ toast('بانک سؤال خالی است','warning'); return; }
+  const list=bank.map((q,i)=>`${i+1}. ${q.q.substring(0,50)}`).join('\n');
+  const select=prompt('شمارهٔ سؤال‌ها (با کاما):\n\n'+list);
+  if(!select) return;
+  const indices=select.split(',').map(s=>parseInt(s.trim())-1).filter(i=>i>=0 && i<bank.length);
+  if(indices.length===0){ toast('شماره نامعتبر','error'); return; }
+  indices.forEach(i=>{ currentQuestions.push({q:bank[i].q,options:[...bank[i].options],answer:bank[i].answer}); });
+  renderQuestions();
+  toast(`✅ ${toPersian(indices.length)} سؤال بارگذاری شد`,'success');
+}
+
+// ===== ساخت آزمون =====
+let currentQuestions=[], allowedStudents=[];
+
+function showCreateExam(){
+  if(!currentTeacher) return;
+  currentQuestions=[]; allowedStudents=[];
+  document.getElementById('examTitle').value='';
+  document.getElementById('examDuration').value='0';
+  document.getElementById('isPrivate').checked=false;
+  document.getElementById('disableBack').checked=false;
+  document.getElementById('hideScore').checked=false;
+  document.getElementById('private-section').style.display='none';
+  document.getElementById('allowedStudentInput').value='';
+  document.getElementById('allowedStudentNid').value='';
+  renderQuestions(); renderAllowedList();
+  show('screen-create-exam');
+}
+function toggleSetting(id){ document.getElementById(id).checked=!document.getElementById(id).checked; if(id==='isPrivate') togglePrivate(); }
+function togglePrivate(){ document.getElementById('private-section').style.display=document.getElementById('isPrivate').checked?'block':'none'; }
+function addAllowedStudent(){
+  const name=document.getElementById('allowedStudentInput').value.trim();
+  const nidRaw=document.getElementById('allowedStudentNid').value;
+  if(!name){ toast('نام را وارد کنید','warning'); return; }
+  const nc=validateNationalId(nidRaw);
+  if(!nc.ok){ toast('⚠️ '+nc.msg,'error'); return; }
+  const nid=cleanDigits(nidRaw);
+  if(allowedStudents.some(s=>s.nid===nid)){ toast('این کد ملی قبلاً اضافه شده','warning'); return; }
+  allowedStudents.push({name,nid});
+  document.getElementById('allowedStudentInput').value='';
+  document.getElementById('allowedStudentNid').value='';
+  renderAllowedList();
+}
+function removeAllowedStudent(i){ allowedStudents.splice(i,1); renderAllowedList(); }
+function renderAllowedList(){
+  const c=document.getElementById('allowed-list');
+  if(!c) return;
+  if(allowedStudents.length===0){ c.innerHTML='<p style="color:var(--muted);font-size:.78rem;padding:8px">هنوز کسی اضافه نشده</p>'; return; }
+  c.innerHTML=allowedStudents.map((s,i)=>`<div class="item-box" style="display:flex;justify-content:space-between;align-items:center;padding:8px 12px"><span>👤 ${escAttr(s.name)} — <span class="request-nid">${toPersian(formatNid(s.nid))}</span></span><button class="small danger" onclick="removeAllowedStudent(${i})">حذف</button></div>`).join('');
+}
+function addQuestion(){ currentQuestions.push({q:'',options:['','','',''],answer:0}); renderQuestions(); }
+function removeQuestion(i){ currentQuestions.splice(i,1); renderQuestions(); }
+function renderQuestions(){
+  const c=document.getElementById('questions-container');
+  if(!c) return;
+  if(currentQuestions.length===0){ c.innerHTML='<p style="color:var(--muted);text-align:center;padding:12px;font-size:.85rem">هنوز سؤالی اضافه نشده</p>'; return; }
+  c.innerHTML=currentQuestions.map((q,i)=>`
+    <div class="question-edit">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <h4>سؤال ${toPersian(i+1)}</h4>
+        <div>
+          <button class="small" onclick="saveToBank(${i})">📚 بانک</button>
+          <button class="small danger" onclick="removeQuestion(${i})">حذف</button>
+        </div>
+      </div>
+      <input type="text" placeholder="متن سؤال" value="${escAttr(q.q)}" oninput="currentQuestions[${i}].q=this.value">
+      ${q.options.map((opt,j)=>`<div class="option-row"><label><input type="radio" name="ans_${i}" ${q.answer===j?'checked':''} onchange="currentQuestions[${i}].answer=${j}">صحیح</label><input type="text" placeholder="گزینه ${toPersian(j+1)}" value="${escAttr(opt)}" oninput="currentQuestions[${i}].options[${j}]=this.value"></div>`).join('')}
+    </div>`).join('');
+}
+function saveToBank(i){
+  const q=currentQuestions[i];
+  if(!q.q.trim()||q.options.some(o=>!o.trim())){ toast('سؤال و گزینه‌ها را کامل کنید','warning'); return; }
+  const bank=getQuestionBank();
+  bank.push({id:'q_'+Date.now()+'_'+Math.random().toString(36).slice(2,6),teacherId:currentTeacher.id,q:q.q,options:[...q.options],answer:q.answer});
+  saveQuestionBank(bank);
+  toast('✅ در بانک ذخیره شد','success');
+}
+function saveExam(){
+  if(!currentTeacher) return;
+  const title=document.getElementById('examTitle').value.trim();
+  const durationMinutes=parseInt(document.getElementById('examDuration').value)||0;
+  const isPrivate=document.getElementById('isPrivate').checked;
+  const disableBackToPrev=document.getElementById('disableBack').checked;
+  const hideScore=document.getElementById('hideScore').checked;
+  if(!title){ alert('⚠️ عنوان آزمون را وارد کنید'); return; }
+  if(currentQuestions.length===0){ alert('⚠️ حداقل یک سؤال اضافه کنید'); return; }
+  if(isPrivate && allowedStudents.length===0){ alert('⚠️ حداقل یک دانش‌آموز اضافه کنید'); return; }
+  for(let i=0;i<currentQuestions.length;i++){
+    const q=currentQuestions[i];
+    if(!q.q.trim()){ alert(`⚠️ متن سؤال ${toPersian(i+1)} خالی است`); return; }
+    for(let j=0;j<4;j++) if(!q.options[j].trim()){ alert(`⚠️ گزینه ${toPersian(j+1)} خالی است`); return; }
+  }
+  const exams=getExams();
+  exams.push({
+    id:'exam_'+Date.now(), teacherId:currentTeacher.id, teacherName:currentTeacher.name, title, durationMinutes,
+    isPrivate, allowedStudents:isPrivate?[...allowedStudents]:[],
+    disableBackToPrev, hideScore,
+    questions:currentQuestions.map(q=>({q:q.q,options:[...q.options],answer:q.answer}))
+  });
+  saveExams(exams);
+  alert('✅ آزمون ذخیره شد');
+  goBack();
+}
+
+// ===== نتایج =====
+function openResults(){ show('screen-results-list'); }
+function renderResults(){
+  if(!currentTeacher) return;
+  const search=(document.getElementById('resultsSearch')?.value||'').trim().toLowerCase();
+  const filter=document.getElementById('resultsFilter')?.value||'';
+  let results=getResults().filter(r=>r.teacherId===currentTeacher.id);
+  if(search){
+    const sClean=cleanDigits(search);
+    results=results.filter(r=>r.studentName.toLowerCase().includes(search)||(sClean&&cleanDigits(r.nationalId||'').includes(sClean)));
+  }
+  if(filter==='passed') results=results.filter(r=>!r.cheated && (r.score/r.total*100)>=70);
+  else if(filter==='failed') results=results.filter(r=>!r.cheated && (r.score/r.total*100)<70);
+  else if(filter==='cheated') results=results.filter(r=>r.cheated);
+
+  const list=document.getElementById('results-list');
+  if(!list) return;
+  if(results.length===0){ list.innerHTML='<p style="color:var(--muted);text-align:center;padding:12px">نتیجه‌ای یافت نشد</p>'; return; }
+  list.innerHTML=`<table class="result-table"><thead><tr><th>دانش‌آموز</th><th>کد ملی</th><th>آزمون</th><th>نمره</th><th>وضعیت</th></tr></thead><tbody>${results.slice().reverse().map(r=>{
+    const nid=r.nationalId?toPersian(formatNid(r.nationalId)):'—';
+    if(r.cheated) return `<tr><td>${escAttr(r.studentName)}</td><td>${nid}</td><td>${escAttr(r.examTitle)}</td><td class="score-bad">۰ / ${toPersian(r.total)}</td><td><span class="cheat-badge">🚫 تقلب</span></td></tr>`;
+    const pct=(r.score/r.total)*100;
+    const cls=pct>=70?'score-good':pct>=40?'score-mid':'score-bad';
+    return `<tr><td>${escAttr(r.studentName)}</td><td>${nid}</td><td>${escAttr(r.examTitle)}</td><td class="${cls}">${toPersian(r.score)} / ${toPersian(r.total)}</td><td>—</td></tr>`;
+  }).join('')}</tbody></table>`;
+}
+function exportResultsCSV(){
+  if(!currentTeacher) return;
+  const results=getResults().filter(r=>r.teacherId===currentTeacher.id);
+  if(results.length===0){ toast('نتیجه‌ای نیست','warning'); return; }
+  let csv='\uFEFF'; // BOM for Excel
+  csv+='دانش‌آموز,کد ملی,آزمون,نمره,کل,وضعیت,تاریخ\n';
+  results.forEach(r=>{
+    csv+=`"${r.studentName}","${r.nationalId||''}","${r.examTitle}",${r.score},${r.total},"${r.cheated?'تقلب':'سالم'}","${formatDate(r.date)}"\n`;
+  });
+  const blob=new Blob([csv],{type:'text/csv;charset=utf-8'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`amarvoid-results-${Date.now()}.csv`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('✅ فایل CSV دانلود شد','success');
+}
+
+// ===== دانش‌آموز =====
+function prepareStudentScreen(){
+  const exams=getExams();
+  const select=document.getElementById('examSelect');
+  const msg=document.getElementById('studentMsg');
+  const note=document.getElementById('student-private-note');
+  if(!select||!msg||!note) return;
+  msg.textContent=''; msg.className='msg';
+  document.getElementById('studentName').value='';
+  document.getElementById('studentNid').value='';
+  if(exams.length===0){
+    select.innerHTML='<option value="">هیچ آزمونی نیست</option>';
+    note.innerHTML='';
+  }else{
+    select.innerHTML=exams.map(e=>`<option value="${e.id}">${e.isPrivate?'🔒 ':''}${escAttr(e.title)} — ${escAttr(e.teacherName)} (${toPersian(e.questions.length)} سؤال)${e.durationMinutes>0?' ⏱'+toPersian(e.durationMinutes)+'د':''}</option>`).join('');
+    note.innerHTML='';
+  }
+  select.onchange=updatePrivateNote;
+  updatePrivateNote();
+  show('screen-student');
+}
+function updatePrivateNote(){
+  const examId=document.getElementById('examSelect').value;
+  const note=document.getElementById('student-private-note');
+  const exam=getExams().find(e=>e.id===examId);
+  if(!note) return;
+  note.innerHTML=exam && exam.isPrivate?'<div class="private-note">🔒 آزمون خصوصی — نام و کد ملی باید مطابق لیست باشد</div>':'';
+}
+function prepareExamStart(){
+  const name=document.getElementById('studentName').value.trim();
+  const nidRaw=document.getElementById('studentNid').value;
+  const examId=document.getElementById('examSelect').value;
+  const msg=document.getElementById('studentMsg');
+  if(!name){ msg.textContent='⚠️ نام خود را وارد کنید'; msg.className='msg err'; return; }
+  const nc=validateNationalId(nidRaw);
+  if(!nc.ok){ msg.textContent='⚠️ '+nc.msg; msg.className='msg err'; return; }
+  const nid=cleanDigits(nidRaw);
+  if(!examId){ msg.textContent='⚠️ آزمونی نیست'; msg.className='msg err'; return; }
+  const exam=getExams().find(e=>e.id===examId);
+  if(!exam){ msg.textContent='⚠️ آزمون پیدا نشد'; msg.className='msg err'; return; }
+  if(exam.isPrivate){
+    const ok=exam.allowedStudents.some(s=>s.name===name && s.nid===nid);
+    if(!ok){ msg.innerHTML='❌ نام یا کد ملی صحیح نیست'; msg.className='msg err'; return; }
+  }
+  pendingExam=exam; pendingStudentName=name; pendingStudentNid=nid;
+  msg.textContent=''; msg.className='msg';
+  show('screen-exam-warning');
+}
+
+// ===== آزمون =====
+function beginExamSession(){
+  if(!pendingExam) return;
+  examState={exam:pendingExam, studentName:pendingStudentName, studentNationalId:pendingStudentNid,
+    answers:new Array(pendingExam.questions.length).fill(-1), currentQ:0, cheated:false, active:true};
+  document.getElementById('examTitleDisplay').textContent='📝 '+pendingExam.title;
+  startAntiCheat();
+  if(pendingExam.durationMinutes>0){ examRemainingSeconds=pendingExam.durationMinutes*60; startExamTimer(); }
+  renderQuestion();
+  show('screen-exam-take');
+}
+function startExamTimer(){
+  let box=document.getElementById('examTimerBox');
+  if(!box){ box=document.createElement('div'); box.id='examTimerBox'; box.className='timer-box'; document.body.appendChild(box); }
+  box.style.display='block';
+  updateTimerDisplay();
+  examTimerInterval=setInterval(()=>{
+    examRemainingSeconds--;
+    if(examRemainingSeconds<=0){ clearInterval(examTimerInterval); examTimerInterval=null; box.textContent='⏰ زمان تمام'; finishExamNormal(); return; }
+    updateTimerDisplay();
+  },1000);
+}
+function updateTimerDisplay(){
+  const box=document.getElementById('examTimerBox'); if(!box) return;
+  const m=Math.floor(examRemainingSeconds/60), s=examRemainingSeconds%60;
+  box.textContent='⏱ '+toPersian(String(m).padStart(2,'0'))+':'+toPersian(String(s).padStart(2,'0'));
+  box.classList.remove('warning','danger');
+  if(examRemainingSeconds<=60) box.classList.add('danger');
+  else if(examRemainingSeconds<=300) box.classList.add('warning');
+}
+function stopExamTimer(){
+  if(examTimerInterval){ clearInterval(examTimerInterval); examTimerInterval=null; }
+  const box=document.getElementById('examTimerBox'); if(box) box.style.display='none';
+}
+function renderQuestion(){
+  const q=examState.exam.questions[examState.currentQ];
+  const total=examState.exam.questions.length;
+  const idx=examState.currentQ;
+  document.getElementById('questionCounter').textContent=`سؤال ${toPersian(idx+1)} از ${toPersian(total)}`;
+  document.getElementById('examProgress').style.width=((idx+1)/total*100)+'%';
+  document.getElementById('question-display').innerHTML=`<h3 style="margin:14px 0">${escAttr(q.q)}</h3>${q.options.map((opt,j)=>`<label class="option-label"><input type="radio" name="currentQ" value="${j}" ${examState.answers[idx]===j?'checked':''} onchange="examState.answers[${idx}]=${j}"><span>${escAttr(opt)}</span></label>`).join('')}`;
+  document.getElementById('nextBtn').textContent=idx===total-1?'✅ پایان':'سؤال بعدی ➡️';
+  document.getElementById('prevBtn').style.display=(idx>0 && !examState.exam.disableBackToPrev)?'block':'none';
+}
+function prevQuestion(){
+  if(!examState||!examState.active||examState.exam.disableBackToPrev) return;
+  if(examState.currentQ>0){ examState.currentQ--; renderQuestion(); }
+}
+function nextQuestion(){
+  if(!examState||!examState.active) return;
+  if(examState.answers[examState.currentQ]===-1){ alert('⚠️ یک گزینه انتخاب کنید'); return; }
+  if(examState.currentQ<examState.exam.questions.length-1){ examState.currentQ++; renderQuestion(); }
+  else finishExamNormal();
+}
+function onVisibilityChange(){ if(examState && examState.active && document.hidden) detectCheat(); }
+function onPageHide(){ if(examState && examState.active) detectCheat(); }
+function startAntiCheat(){ document.addEventListener('visibilitychange',onVisibilityChange); window.addEventListener('pagehide',onPageHide); }
+function stopAntiCheat(){ document.removeEventListener('visibilitychange',onVisibilityChange); window.removeEventListener('pagehide',onPageHide); }
+
+function detectCheat(){
+  if(!examState||examState.cheated) return;
+  examState.cheated=true; examState.active=false;
+  stopAntiCheat(); stopExamTimer();
+  const results=getResults();
+  results.push({id:'res_'+Date.now(), examId:examState.exam.id, examTitle:examState.exam.title,
+    teacherId:examState.exam.teacherId, teacherName:examState.exam.teacherName,
+    studentName:examState.studentName, nationalId:examState.studentNationalId,
+    score:0, total:examState.exam.questions.length, cheated:true,
+    answers:[...examState.answers], date:new Date().toISOString()});
+  saveResults(results);
+  examState=null;
+  pendingResultScreen='screen-cheated';
+  history.go(-2);
+}
+function finishExamNormal(){
+  if(!examState||!examState.active) return;
+  stopAntiCheat(); stopExamTimer();
+  let correct=0;
+  examState.exam.questions.forEach((q,i)=>{ if(examState.answers[i]===q.answer) correct++; });
+  const results=getResults();
+  results.push({id:'res_'+Date.now(), examId:examState.exam.id, examTitle:examState.exam.title,
+    teacherId:examState.exam.teacherId, teacherName:examState.exam.teacherName,
+    studentName:examState.studentName, nationalId:examState.studentNationalId,
+    score:correct, total:examState.exam.questions.length, cheated:false,
+    answers:[...examState.answers], date:new Date().toISOString()});
+  saveResults(results);
+  const hideScore=examState.exam.hideScore;
+  const pct=(correct/examState.exam.questions.length)*100;
+  const cls=pct>=70?'good':pct>=40?'mid':'bad';
+  if(hideScore){
+    document.getElementById('resultDisplay').innerHTML=`<p style="color:var(--muted);font-size:.9rem">${escAttr(examState.studentName)} عزیز</p><p style="color:var(--muted);font-size:.85rem;margin-top:4px">آزمون: ${escAttr(examState.exam.title)}</p><div style="font-size:2.5rem;margin:18px 0">✅</div><p style="color:var(--muted);font-size:.9rem;line-height:1.9">پاسخ‌های شما ثبت شد.<br><strong style="color:var(--purple)">نمره توسط معلم اعلام خواهد شد.</strong></p>`;
+  }else{
+    document.getElementById('resultDisplay').innerHTML=`<p style="color:var(--muted);font-size:.9rem">${escAttr(examState.studentName)} عزیز</p><p style="color:var(--muted);font-size:.85rem;margin-top:4px">آزمون: ${escAttr(examState.exam.title)}</p><div class="score ${cls}">${toPersian(correct)} / ${toPersian(examState.exam.questions.length)}</div><p style="color:var(--muted);font-size:.9rem">درصد: ${toPersian(pct.toFixed(0))}٪</p>`;
+  }
+  examState=null;
+  pendingResultScreen='screen-result';
+  history.go(-2);
+}
+
+// ===== پشتیبان‌گیری =====
+function backupData(){
+  const data={teachers:getTeachers(),exams:getExams(),results:getResults(),requests:getRequests(),messages:getMessages(),questionBank:getQuestionBank(),exportedAt:new Date().toISOString(),version:'3.0'};
+  const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download=`amarvoid-backup-${Date.now()}.json`;
+  a.click(); URL.revokeObjectURL(url);
+  toast('✅ فایل پشتیبان دانلود شد','success');
+}
+function restoreData(event){
+  const file=event.target.files[0]; if(!file) return;
+  if(!confirm('⚠️ همهٔ داده‌های فعلی جایگزین می‌شوند. مطمئنید؟')){ event.target.value=''; return; }
+  const reader=new FileReader();
+  reader.onload=ev=>{
+    try{
+      const data=JSON.parse(ev.target.result);
+      if(data.teachers) saveTeachers(data.teachers);
+      if(data.exams) saveExams(data.exams);
+      if(data.results) saveResults(data.results);
+      if(data.requests) saveRequests(data.requests);
+      if(data.messages) saveMessages(data.messages);
+      if(data.questionBank) saveQuestionBank(data.questionBank);
+      toast('✅ بازیابی شد','success');
+      loadTeachersList(); loadAdminDashboard(); updateAdminBadges();
+    }catch(err){ toast('❌ فایل نامعتبر','error'); }
+  };
+  reader.readAsText(file);
+  event.target.value='';
+}
+
+// ===== شروع =====
+console.log('آماروید — نسخهٔ ۳.۰ آماده است');
+</script>
+</body>
+</html>
